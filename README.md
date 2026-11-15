@@ -11,13 +11,23 @@ A fast, mobile-first static website for IEC's electrical-panel manufacturing bus
 - Optimized WebP assets extracted from the supplied company brochure
 - Static hosting through GitHub Pages or any standard static host
 
-There is no runtime framework, database, analytics package, or third-party font request. The contact form currently prepares a WhatsApp message for the visitor to review and send. It does not automatically send or store submissions. The company email is pending in the supplied content brief.
+There is no runtime framework, database or analytics package. Manrope and DM Sans load from Google Fonts. The contact form prepares a WhatsApp message for the visitor to review and send. It does not automatically send or store submissions. The company email remains pending.
 
 The About page loads Leaflet and OpenStreetMap tiles only when its project map is needed. The rest of the site does not depend on the map libraries. The map requires an internet connection and retains attribution, filters, wheel zoom, touch pinch zoom and +/- controls.
 
 ## Content and contact settings
 
-Company copy and the nine product families were updated from `IEC_Website_Content_and_Product_Catalogue.pdf`. Existing product photography and client logos are retained from the earlier brochure. Distribution Boards is a new category and uses an explicit photography placeholder until a genuine image is supplied.
+The final page copy is in `content.js`, transcribed from the SEO team's [Google Doc](https://docs.google.com/document/d/1bXDuFpLQE2kqSRnjQn8ZutdffPkIA5HF1qnlUtuHGiE/edit). Headings, paragraphs, card text and CTA wording are reproduced without rewriting. Section markers, keyword notes and developer directions are source annotations and are not displayed as website copy.
+
+The final Doc supplies the homepage, three About pages, the industries overview, seven industry detail pages, the products overview, eight product detail pages, the clients page and the shared footer. The added industry route is `/industries/process-machine-automation/`. The contact page retains its existing form, as directed in the Doc, and now includes a Google location map.
+
+No replacement detail copy was supplied for Distribution Boards. Its existing page remains at `/products/distribution-boards/` and is accessible through the product menu and relevant industry pages. The product overview contains the eight entries supplied by the writers, followed by Distribution Boards as the ninth card using its existing catalogue description.
+
+Client and brand lists combine both the Google Doc and `IEC_Clients_and_Brands_Website_Document_FINAL.pdf`, following the client's clarification. Repeated organizations are consolidated under the fuller supplied name. For example, HP is represented by HPCL, and SAIL's repeated entries are combined with the Hyderabad / Vizag locations.
+
+There are 25 distinct clients and ten component brands. The 19 client logos and ten brand logos come from the final PDF, saved as lossless WebP assets with original proportions and colors. Metrochem, DRDO and the four additional client names without supplied logos appear as text. Brands have their own gallery, separate from clients. Edit the `clients` and `brands` arrays in `app.js` to maintain these lists.
+
+Existing product photography is retained. Distribution Boards uses the supplied `assets/distribution-boards.jpeg` image on its product card, detail page and relevant industry pages.
 
 Edit the `company` object near the top of `app.js` to update contact details:
 
@@ -27,17 +37,13 @@ Edit the `company` object near the top of `app.js` to update contact details:
 - Location: the Google location link supplied in the new PDF.
 - `email`: currently empty. Adding the approved email switches the form to a pre-addressed email in the visitor's mail app. Automatic email delivery would require a separately configured form service or backend.
 
-The product `specifications` are illustrative configurations, as identified in the PDF. Confirm ratings, fault levels, IP ratings, availability and applicable standards with IEC before treating them as validated technical data. Standards on the Quality page are references, not claims of company certification. Unverified founding-year, award and certification claims have not been carried into the updated copy.
+## Pending supplied materials
 
-Before launch, obtain:
+- Project locations: the existing project map and its clearly labeled sample entries remain. Replace `sampleProjects` in `app.js` when actual deliveries are received.
+- Award images: the approved recognition copy is present; no award photographs or details have been invented.
+- Certifications: approved quality and document-category copy is present; certification files and images have not been invented.
 
-- Approved company introduction, founding year and any verified experience figures.
-- Genuine product photos (especially Distribution Boards), factory/team images and permission to publish.
-- Technical sign-off for all nine products, supported component makes, ratings and downloadable datasheets.
-- Original certification/test documents with scope, issuing authority and validity.
-- Client-logo permissions and approved testimonials/project case studies.
-- Verified delivery locations and permission to publish their names/details. Replace `sampleProjects` in `app.js`; all existing map entries are explicitly marked demonstration data.
-- Final company email, postal address and any approved social links.
+The final copy replaces the old illustrative technical tables on the eight supplied product pages with the writers' overviews, features and applications. The unchanged Distribution Boards detail page retains its earlier illustrative configuration table.
 
 The HTML/CSS/JavaScript site uses white page surfaces, a split home hero, responsive grids and a full-height scrollable mobile menu. Mobile navigation includes Escape-to-close, focus containment and background interaction locking.
 

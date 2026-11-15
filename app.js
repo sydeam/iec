@@ -23,329 +23,234 @@ function currentRouteParts() {
   return path.replace(/index\.html$/i, '').split('/').filter(Boolean);
 }
 
-// Technical configurations are illustrative, not guaranteed product ratings.
 const company = {
   phone: '+918500236688', phoneLabel: '+91 85002 36688',
   additionalPhone: '+919440083166', additionalPhoneLabel: '+91 94400 83166',
-  landline: '+914023095559', landlineLabel: '040 2309 5559',
+  landline: '+914023095559', landlineLabel: '040-23095559',
   whatsapp: 'https://wa.me/918500236688',
   location: 'https://share.google/a91lMowz6SQ2Umb3z',
-  // Add the client-approved email address here when it is ready.
+  address: "78/B/3, Phase VI, IDA, Jeedimetla, Hyderabad, Telangana – 500055, India.",
   email: ''
 };
 
-const products = [
-  {
-    "slug": "motor-control-center",
-    "name": "Motor Control Centre (MCC) Panel",
-    "short": "IEC Motor Control Centre (MCC) Panels are designed to control, protect and distribute power to multiple electric motors from a centralized electrical assembly.",
-    "intro": "MCC panels integrate motor feeders and control equipment into a common panel assembly to support reliable operation of motors used in industrial processes. Depending on the application, the panel may incorporate Direct-On-Line (DOL), Star-Delta, soft starter or Variable Frequency Drive (VFD) feeders. The design can include individual compartments, control circuits, protective devices, metering and communication interfaces.",
-    "bullets": [
-      "Centralized control and protection for multiple motors.",
-      "DOL, Star-Delta, soft starter and VFD feeder options.",
-      "Overload, short-circuit and phase-failure protection as specified.",
-      "Organized wiring and accessible maintenance arrangements.",
-      "Optional PLC, SCADA and remote-monitoring integration.",
-      "Expandable feeder arrangements, subject to the original design."
-    ],
-    "specifications": [
-      "System voltage",
-      "Typically 415 V AC, 3-phase, 50 Hz",
-      "Control voltage",
-      "24 V DC, 110 V AC or 230 V AC, as designed",
-      "Busbar current",
-      "Typical options may range from 400–4000 A; design-specific",
-      "Short-circuit withstand",
-      "Examples: 25, 36 or 50 kA; must be verified by design",
-      "Motor feeders",
-      "DOL, Star-Delta, soft starter, VFD",
-      "Construction",
-      "Fixed or compartmentalized; draw-out options where supported",
-      "Enclosure protection",
-      "IP42, IP54, IP55 or as required"
-    ],
-    "applicationText": "Manufacturing plants, water and wastewater treatment, HVAC, pharmaceuticals, cement, food processing, material handling and utilities.",
-    "label": "MCC Panels",
-    "components": "MCCBs, MPCBs, contactors, overload and protection relays, VFDs and meters."
-  },
-  {
-    "slug": "power-control-center",
-    "name": "Power Control Centre (PCC) Panel",
-    "short": "IEC PCC Panels are designed for main power distribution, switching, protection and monitoring of electrical power in industrial and commercial installations.",
-    "intro": "PCC panels serve as a primary low-voltage distribution point, receiving power from a transformer, generator or other approved source and distributing it to downstream distribution boards, MCCs and electrical loads. Depending on the project, they may incorporate incomer and outgoing ACBs or MCCBs, metering, protection, busbar systems, interlocking and source-changeover arrangements.",
-    "bullets": [
-      "Centralized main power distribution.",
-      "Configurable incomer, bus coupler and outgoing feeders.",
-      "High-current copper or aluminium busbar systems.",
-      "Electrical metering and protective relaying.",
-      "Optional generator or dual-source changeover.",
-      "Designed for accessibility, maintainability and future feeder additions."
-    ],
-    "specifications": [
-      "System voltage",
-      "Typically 415 V AC, 3-phase, 50 Hz",
-      "Main busbar current",
-      "Typical options may range from 800–6300 A; design-specific",
-      "Incomer",
-      "ACB or MCCB, selected to suit the design",
-      "Outgoing feeders",
-      "ACB, MCCB or other specified devices",
-      "Short-circuit rating",
-      "Examples may range from 25–100 kA; must be verified",
-      "Construction",
-      "Fixed or draw-out, where supported",
-      "Enclosure protection",
-      "IP42–IP55 or as required"
-    ],
-    "applicationText": "Industrial plants, commercial buildings, hospitals, data centres, infrastructure projects, manufacturing facilities and utility installations.",
-    "label": "PCC Panels",
-    "components": "ACBs, MCCBs, metering CTs, multifunction meters, protection relays and busbar supports."
-  },
-  {
-    "slug": "programmable-logic-control",
-    "name": "Programmable Logic Controller (PLC) Control Panel",
-    "short": "IEC PLC Control Panels provide centralized programmable control for industrial machinery, process equipment and automated production systems.",
-    "intro": "PLC panels house programmable controllers, input/output modules, power supplies, interface relays, terminal blocks, communication equipment and associated protection devices. They execute programmed logic, monitor field signals and coordinate equipment operation. HMI screens, variable frequency drives, remote I/O and SCADA connectivity can be incorporated according to control-system requirements.",
-    "bullets": [
-      "Automated control of machines and processes.",
-      "Flexible logic configuration and future program changes.",
-      "Integration with sensors, actuators, drives and field instruments.",
-      "Fault indication, alarms and process-status monitoring.",
-      "Optional HMI, Ethernet and industrial communication.",
-      "Structured wiring and clearly identified terminals."
-    ],
-    "specifications": [
-      "Control supply",
-      "Typically 24 V DC, with suitable AC input supply",
-      "PLC type",
-      "Compact, modular or safety PLC, as required",
-      "I/O configuration",
-      "Digital and analogue; project-specific",
-      "Communication",
-      "Ethernet, Modbus, PROFINET or another supported protocol",
-      "Operator interface",
-      "HMI, push buttons and selector switches",
-      "Enclosure protection",
-      "IP42, IP54, IP55 or application-specific"
-    ],
-    "applicationText": "Manufacturing automation, packaging, conveyors, water treatment, process plants, building automation and machine control.",
-    "label": "PLC Control Panels",
-    "components": "PLCs, I/O modules, power supplies, interface relays, terminal blocks, HMI and communication equipment."
-  },
-  {
-    "slug": "automatic-power-factor-correction",
-    "name": "Automatic Power Factor Correction (APFC) Panel",
-    "short": "IEC APFC Panels automatically regulate reactive power compensation to maintain the required power factor in electrical installations as loads vary.",
-    "intro": "APFC panels use a power factor controller to switch capacitor-bank stages according to measured power factor and load conditions. Depending on the installation, the assembly may include capacitor-duty contactors or switching devices, capacitors, discharge resistors, protective equipment and detuned reactors where harmonic conditions require them.",
-    "bullets": [
-      "Automatic capacitor-bank switching.",
-      "Improved power factor when correctly sized and configured.",
-      "Reduced reactive-power demand from the supply.",
-      "Potential reduction in avoidable power-factor penalties.",
-      "Modular capacitor steps for changing loads.",
-      "Optional detuned reactors for suitable harmonic environments."
-    ],
-    "specifications": [
-      "System voltage",
-      "Typically 415 V AC, 3-phase, 50 Hz",
-      "Compensation capacity",
-      "Illustrative range: 25–1000 kVAr; project-specific",
-      "Switching",
-      "Capacitor-duty contactors or thyristor switching",
-      "Capacitor stages",
-      "Fixed or automatic multi-step",
-      "Controller",
-      "Automatic power factor regulator",
-      "Protection",
-      "Fuses/MCCBs and thermal protection as designed",
-      "Harmonic mitigation",
-      "Detuned reactors where required"
-    ],
-    "applicationText": "Manufacturing plants, commercial complexes, textile mills, cement plants, cold storage, pumping stations and facilities with substantial inductive loads.",
-    "label": "APFC Panels",
-    "components": "Capacitors, reactors, capacitor-duty switching devices, power factor controllers and protective equipment."
-  },
-  {
-    "slug": "automation-panels",
-    "name": "Industrial Automation and Control Panels",
-    "short": "IEC Industrial Automation Panels integrate electrical control, motor drives, instrumentation and automation hardware to operate industrial machinery and processes.",
-    "intro": "These panels are configured around the customer's operational requirements and may combine PLCs, HMIs, VFDs, soft starters, relays, sensors, safety devices and communication interfaces. They support machine sequencing, process monitoring, speed control, interlocking and integration with higher-level monitoring systems.",
-    "bullets": [
-      "Customized control logic and equipment integration.",
-      "Centralized machine and process operation.",
-      "Motor speed and process control using VFDs.",
-      "Operator interfaces, alarms and status indication.",
-      "Optional remote monitoring and SCADA integration.",
-      "Improved consistency and simplified fault diagnosis."
-    ],
-    "specifications": [
-      "Power supply",
-      "230 V AC single-phase or 415 V AC three-phase, as required",
-      "Control voltage",
-      "Typically 24 V DC",
-      "Control hardware",
-      "PLC, relays, controllers and I/O",
-      "Drive options",
-      "VFDs and soft starters",
-      "Operator interface",
-      "HMI, push buttons and indicators",
-      "Communication",
-      "Ethernet, Modbus, PROFINET or specified protocol",
-      "Enclosure",
-      "Wall-mounted or floor-mounted, as required"
-    ],
-    "applicationText": "Packaging, conveyor systems, water treatment, manufacturing, process automation, material handling, machine tools and production lines.",
-    "label": "Automation Panels",
-    "components": "PLCs, HMIs, drives, soft starters, relays, instrumentation and communication interfaces."
-  },
-  {
-    "slug": "draw-out-panels",
-    "name": "Draw-Out Type Low-Voltage Switchgear Panels",
-    "short": "IEC Draw-Out Panels use withdrawable switching or feeder units to support convenient inspection, maintenance and replacement of compatible equipment.",
-    "intro": "Draw-out construction allows specified circuit breakers or feeder modules to move between defined operating, test and isolated positions, according to the switchgear design. Suitable mechanical interlocks, position indicators, shutters and safety arrangements help control access and prevent incorrect operation. Draw-out construction is a panel configuration that may be used in applicable PCC, MCC and breaker-panel designs.",
-    "bullets": [
-      "Withdrawable breakers or feeder units where specified.",
-      "Defined service, test and isolation positions where supported.",
-      "Maintenance access for compatible assemblies.",
-      "Mechanical and electrical interlocking options.",
-      "Position indication and compartmentalized arrangements.",
-      "Designed around a compatible switchgear platform."
-    ],
-    "specifications": [
-      "System voltage",
-      "Typically 415 V AC, 3-phase, 50 Hz",
-      "Main busbar current",
-      "Illustrative options: 800–6300 A; design-specific",
-      "Breaker type",
-      "Compatible withdrawable ACBs or MCCBs",
-      "Short-circuit withstand",
-      "Project-specific; must be verified by design",
-      "Positions",
-      "Service, test and isolated, where supported",
-      "Construction",
-      "Floor-mounted, compartmentalized assembly"
-    ],
-    "applicationText": "Critical industrial processes, manufacturing plants, large commercial facilities, infrastructure, data centres and installations requiring maintainable low-voltage distribution.",
-    "label": "Draw-Out Panels",
-    "components": "Compatible withdrawable breakers, cradles, position indicators, shutters and interlocks."
-  },
-  {
-    "slug": "breaker-panels",
-    "name": "Low-Voltage Circuit Breaker Panels",
-    "short": "IEC Circuit Breaker Panels provide switching, isolation and electrical fault protection for incoming supplies and outgoing power circuits.",
-    "intro": "These panels are designed around the electrical distribution requirements of the installation and may incorporate ACBs, MCCBs or other specified protective switching devices. Depending on the project, they can serve as incomer panels, feeder panels, bus-coupler panels or dedicated circuit-breaker assemblies with metering, protection and interlocking.",
-    "bullets": [
-      "Centralized switching and circuit protection.",
-      "Configurable incomer and outgoing breaker arrangements.",
-      "Overload and short-circuit protection when correctly selected.",
-      "Optional earth-fault and other protection functions.",
-      "Metering, indication and interlocking options.",
-      "Fixed or withdrawable construction, as applicable."
-    ],
-    "specifications": [
-      "System voltage",
-      "Typically 415 V AC, 3-phase, 50 Hz",
-      "Breaker types",
-      "ACB, MCCB and other specified devices",
-      "Current ratings",
-      "Selected to match the load and electrical design",
-      "Breaking capacity",
-      "Selected according to calculated fault level",
-      "Busbar rating",
-      "Application-specific",
-      "Protection",
-      "Overcurrent, short-circuit and specified earth-fault functions",
-      "Construction",
-      "Fixed or draw-out, where supported"
-    ],
-    "applicationText": "Main distribution systems, transformer LT sides, generator distribution, industrial plants, commercial buildings and infrastructure.",
-    "label": "Circuit Breaker Panels",
-    "components": "ACBs, MCCBs, metering, protection relays and switching accessories."
-  },
-  {
-    "slug": "distribution-boards",
-    "name": "Electrical Distribution Boards (DBs) and Distribution Boxes",
-    "short": "IEC Distribution Boards provide organized distribution of electrical power to multiple outgoing circuits, with suitable switching and protection devices.",
-    "intro": "Distribution boards are available in single-phase and three-phase configurations and may be designed for lighting, socket outlets, machinery or dedicated equipment. Depending on the load and installation requirements, they can include MCBs, MCCBs, RCCBs, RCBOs, isolators, busbars and neutral/earth terminals.",
-    "bullets": [
-      "Organized distribution of outgoing circuits.",
-      "Individual circuit protection and isolation.",
-      "Configurable single-phase and three-phase arrangements.",
-      "Compact wall-mounted or floor-mounted options.",
-      "Metal or suitable non-metallic enclosures according to application.",
-      "Clear circuit identification and maintenance access."
-    ],
-    "specifications": [
-      "Supply",
-      "Typically 230 V single-phase or 415 V three-phase",
-      "Outgoing ways",
-      "Examples: 4, 6, 8, 12, 16, 18, 24 or customized",
-      "Incomer",
-      "Isolator, MCB or MCCB as specified",
-      "Outgoing protection",
-      "MCB, MCCB, RCCB or RCBO as required",
-      "Enclosure",
-      "Metal or suitable non-metallic enclosure",
-      "Protection rating",
-      "IP30, IP42, IP54, IP55 or application-specific",
-      "Mounting",
-      "Flush, surface or floor-mounted, as designed"
-    ],
-    "applicationText": "Commercial buildings, offices, factories, workshops, residential developments, warehouses, lighting systems and utility areas.",
-    "label": "Distribution Boards",
-    "components": "MCBs, MCCBs, RCCBs, RCBOs, isolators, busbars and neutral/earth terminals."
-  },
-  {
-    "slug": "specialised-panels",
-    "name": "Specialised Electrical Panels and Custom-Built Control Panels",
-    "short": "IEC designs and manufactures application-specific electrical panels to meet specialized power distribution, control, protection and automation requirements.",
-    "intro": "Specialised panels are engineered around project-specific electrical loads, equipment, operating sequences and site conditions. Possible project configurations, subject to IEC's engineering confirmation, include AMF and generator control panels, synchronizing panels, changeover panels, pump control panels, energy monitoring panels and custom machine-control panels. Each assembly is configured to suit the intended application, control functions, component specifications and installation environment.",
-    "bullets": [
-      "Application-specific engineering and configuration.",
-      "Integration of power, control and protection equipment.",
-      "Customized operating sequences and interlocking.",
-      "Optional automatic changeover and generator synchronization.",
-      "Monitoring, alarms and metering options.",
-      "Enclosure and environmental protection selected for the installation."
-    ],
-    "specifications": [
-      "System voltage",
-      "230 V AC or 415 V AC, depending on application",
-      "Control supply",
-      "24 V DC or other specified voltage",
-      "Current rating",
-      "Based on application and load",
-      "Control functions",
-      "Application-specific",
-      "Protection",
-      "Selected according to electrical design",
-      "Monitoring",
-      "Meters, controllers, alarms and communication as required",
-      "Enclosure",
-      "Wall-mounted or floor-mounted; application-specific IP rating"
-    ],
-    "applicationText": "Manufacturing, utilities, infrastructure, water treatment, commercial buildings, generator installations, renewable energy systems and specialized machinery.",
-    "label": "Specialised Panels",
-    "components": "Application-specific switching, protection, control, metering and monitoring equipment."
-  }
-].map((product, index) => ({
-  ...product,
-  image: product.slug === 'distribution-boards' ? null : assetUrl(`${product.slug}.webp`),
+const productSlugs = ["motor-control-center","power-control-center","programmable-logic-control","automatic-power-factor-correction","automation-panels","draw-out-panels","breaker-panels","specialised-panels"];
+const products = productSlugs.map((slug, index) => ({
+  slug,
+  name: finalContent[slug][0].title,
+  label: finalContent.products[1].cards[index].title,
+  short: finalContent.products[1].cards[index].paragraphs[0],
+  image: assetUrl(`${slug}.webp`),
   number: String(index + 1).padStart(2, '0')
 }));
+// No replacement copy was supplied for this existing page.
+const distributionBoard = { ...{
+  "slug": "distribution-boards",
+  "name": "Electrical Distribution Boards (DBs) and Distribution Boxes",
+  "short": "IEC Distribution Boards provide organized distribution of electrical power to multiple outgoing circuits, with suitable switching and protection devices.",
+  "intro": "Distribution boards are available in single-phase and three-phase configurations and may be designed for lighting, socket outlets, machinery or dedicated equipment. Depending on the load and installation requirements, they can include MCBs, MCCBs, RCCBs, RCBOs, isolators, busbars and neutral/earth terminals.",
+  "bullets": [
+    "Organized distribution of outgoing circuits.",
+    "Individual circuit protection and isolation.",
+    "Configurable single-phase and three-phase arrangements.",
+    "Compact wall-mounted or floor-mounted options.",
+    "Metal or suitable non-metallic enclosures according to application.",
+    "Clear circuit identification and maintenance access."
+  ],
+  "specifications": [
+    "Supply",
+    "Typically 230 V single-phase or 415 V three-phase",
+    "Outgoing ways",
+    "Examples: 4, 6, 8, 12, 16, 18, 24 or customized",
+    "Incomer",
+    "Isolator, MCB or MCCB as specified",
+    "Outgoing protection",
+    "MCB, MCCB, RCCB or RCBO as required",
+    "Enclosure",
+    "Metal or suitable non-metallic enclosure",
+    "Protection rating",
+    "IP30, IP42, IP54, IP55 or application-specific",
+    "Mounting",
+    "Flush, surface or floor-mounted, as designed"
+  ],
+  "applicationText": "Commercial buildings, offices, factories, workshops, residential developments, warehouses, lighting systems and utility areas.",
+  "label": "Distribution Boards",
+  "components": "MCBs, MCCBs, RCCBs, RCBOs, isolators, busbars and neutral/earth terminals."
+}, image: assetUrl('distribution-boards.jpeg'), imageWidth: 1254, imageHeight: 1254, imageClass: 'distribution-board-photo', number: '09' };
 
 const industries = [
-  { slug: 'manufacturing', name: 'Manufacturing & Process Industries', copy: 'Coordinated distribution, motor control and automation for production environments.', solutions: ['MCC and PCC systems', 'Machine and line automation', 'Energy monitoring', 'Custom electrical integration'] },
-  { slug: 'solar-renewable', name: 'Solar & Renewable Energy', copy: 'Panel solutions that support renewable-energy balance-of-plant and utility interfaces.', solutions: ['Power distribution', 'Protection coordination', 'Control and monitoring', 'Application-specific enclosures'] },
-  { slug: 'pharma-chemical-food', name: 'Pharmaceutical, Chemical & F&B', copy: 'Process-focused power and controls for regulated and continuous production facilities.', solutions: ['Process automation', 'PLC and HMI systems', 'Motor and drive control', 'Utility panels'] },
-  { slug: 'water-wastewater', name: 'Water & Wastewater Treatment', copy: 'Reliable control for pumps, treatment processes and distributed utility loads.', solutions: ['Pump control centers', 'Level and process automation', 'APFC systems', 'Remote-ready control panels'] },
-  { slug: 'material-handling', name: 'Pumps, Motors & Material Handling', copy: 'Motor-centric control and protection for movement, conveying and rotating equipment.', solutions: ['MCCs and starters', 'VFD integration', 'Conveyor control', 'Protection and interlocking'] },
-  { slug: 'utilities-energy', name: 'Utilities & Energy Management', copy: 'Structured power distribution and monitoring for critical plant infrastructure.', solutions: ['PCC and breaker panels', 'APFC systems', 'Metering and protection', 'Modular power systems'] }
-].map((industry, index) => ({ ...industry, number: String(index + 1).padStart(2, '0') }));
-
+  {
+    "slug": "manufacturing",
+    "name": "Manufacturing & Process Industries"
+  },
+  {
+    "slug": "solar-renewable",
+    "name": "Solar & Renewable Energy"
+  },
+  {
+    "slug": "pharma-chemical-food",
+    "name": "Pharmaceutical, Chemical & F&B"
+  },
+  {
+    "slug": "water-wastewater",
+    "name": "Water & Wastewater Treatment"
+  },
+  {
+    "slug": "material-handling",
+    "name": "Pumps, Motors & Material Handling"
+  },
+  {
+    "slug": "process-machine-automation",
+    "name": "Process & Machine Automation"
+  },
+  {
+    "slug": "utilities-energy",
+    "name": "Utilities & Energy Management"
+  }
+];
 const clients = [
-  ['BHEL', 1], ['Airports Authority of India', 2], ['Reserve Bank of India', 3], ['SAIL', 4], ['MEIL', 5], ['Jaypee Group', 6], ['UltraTech Cement', 7], ['Metrochem', 8], ['Honour', 9], ["Dr. Reddy's", 10], ['MSN Laboratories', 11], ['Tirumala Tirupati Devasthanams', 12], ['HITEX', 13], ['Lotus', 14], ['Puzzolana', 15]
-].map(([name, image]) => ({ name, image: assetUrl(`clients/client-${String(image).padStart(2, '0')}.webp`) }));
+  {
+    "name": "Puzzolana Machinery Fabricators",
+    "image": "clients/puzzolana.webp"
+  },
+  {
+    "name": "Lotus Chocolates Company Pvt. Ltd.",
+    "image": "clients/lotus.webp"
+  },
+  {
+    "name": "Tirumala Tirupati Devasthanams",
+    "image": "clients/tirumala-tirupati-devasthanams.webp"
+  },
+  {
+    "name": "Dr. Reddy's Laboratories",
+    "image": "clients/dr-reddys.webp"
+  },
+  {
+    "name": "MSN Laboratories",
+    "image": "clients/msn.webp"
+  },
+  {
+    "name": "Honour Labs",
+    "image": "clients/honour.webp"
+  },
+  {
+    "name": "UltraTech Cement",
+    "image": "clients/ultratech.webp"
+  },
+  {
+    "name": "BHEL – Hyderabad",
+    "image": "clients/bhel.webp"
+  },
+  {
+    "name": "Airports Authority of India – Shamshabad / Kolhapur",
+    "image": "clients/airports-authority.webp"
+  },
+  {
+    "name": "HITEX Exhibition Centre",
+    "image": "clients/hitex.webp"
+  },
+  {
+    "name": "HPCL",
+    "image": "clients/hpcl.webp"
+  },
+  {
+    "name": "Nagarjuna Fertilizers & Chemicals Ltd.",
+    "image": "clients/nagarjuna-fertilizers.webp"
+  },
+  {
+    "name": "Hard Case Engineering",
+    "image": "clients/hard-case-engineering.webp"
+  },
+  {
+    "name": "Indian Air Force – Begumpet",
+    "image": "clients/indian-air-force.webp"
+  },
+  {
+    "name": "Toshiba",
+    "image": "clients/toshiba.webp"
+  },
+  {
+    "name": "MEIL",
+    "image": "clients/meil.webp"
+  },
+  {
+    "name": "Jaypee Group",
+    "image": "clients/jaypee.webp"
+  },
+  {
+    "name": "Reserve Bank of India – Hyderabad",
+    "image": "clients/reserve-bank.webp"
+  },
+  {
+    "name": "Steel Authority of India Ltd. (SAIL) – Hyderabad / Vizag",
+    "image": "clients/sail.webp"
+  },
+  {
+    "name": "Metrochem",
+    "image": null
+  },
+  {
+    "name": "DRDO",
+    "image": null
+  },
+  {
+    "name": "Sree Rajeshwari Dairy Products (India) Pvt. Ltd.",
+    "image": null
+  },
+  {
+    "name": "Triomech Engineering Pvt. Ltd.",
+    "image": null
+  },
+  {
+    "name": "AP Poultry Equipments",
+    "image": null
+  },
+  {
+    "name": "Sowbhagya Confectionery Pvt. Ltd.",
+    "image": null
+  }
+].map(client => ({ ...client, image: client.image ? assetUrl(client.image) : null }));
+const brands = [
+  {
+    "name": "Siemens",
+    "image": "brands/siemens.webp"
+  },
+  {
+    "name": "ABB",
+    "image": "brands/abb.webp"
+  },
+  {
+    "name": "Schneider Electric",
+    "image": "brands/schneider-electric.webp"
+  },
+  {
+    "name": "Danfoss",
+    "image": "brands/danfoss.webp"
+  },
+  {
+    "name": "Lauritz Knudsen (LK)",
+    "image": "brands/lauritz-knudsen.webp"
+  },
+  {
+    "name": "Polycab",
+    "image": "brands/polycab.webp"
+  },
+  {
+    "name": "Legrand",
+    "image": "brands/legrand.webp"
+  },
+  {
+    "name": "Havells",
+    "image": "brands/havells.webp"
+  },
+  {
+    "name": "Elemeasure",
+    "image": "brands/elemeasure.webp"
+  },
+  {
+    "name": "Elmex",
+    "image": "brands/elmex.webp"
+  }
+].map(brand => ({ ...brand, image: assetUrl(brand.image) }));
 
 // Demonstration locations. Replace these entries with client-approved project data.
 const sampleProjects = [
@@ -365,190 +270,154 @@ const sampleProjects = [
 const aboutLinks = [
   ['Company', '#/about'], ['Engineering & Manufacturing', '#/about/process'], ['Quality & Certifications', '#/about/quality']
 ];
-
-const productLinks = [['All products', '#/products'], ...products.map(p => [p.label, `#/products/${p.slug}`])];
+const productLinks = [['All products', '#/products'], ...products.map(p => [p.label, `#/products/${p.slug}`]), [distributionBoard.label, '#/products/distribution-boards']];
 const industryLinks = [['All industries', '#/industries'], ...industries.map(i => [i.name, `#/industries/${i.slug}`])];
 
-const icon = (value) => `<span aria-hidden="true">${value}</span>`;
-const pageHero = (eyebrow, title, copy, parent = '') => `
-  <section class="page-hero">
-    <div class="shell">
-      <div class="breadcrumb"><a href="#/">Home</a>${parent ? `<span>/</span><span>${parent}</span>` : ''}</div>
-      <span class="eyebrow">${eyebrow}</span>
-      <h1>${title}</h1>
-      <p>${copy}</p>
-    </div>
-  </section>`;
+function escapeHTML(value = '') {
+  return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+}
+const paragraphs = items => items.map(text => `<p>${escapeHTML(text)}</p>`).join('');
+const heading = (section, tag = 'h2') => section.title ? `<${tag}>${escapeHTML(section.title).replace(/\n/g, '<br>')}</${tag}>` : '';
+const sectionHead = section => `<div class="section-head"><div>${heading(section)}</div><div>${paragraphs(section.paragraphs)}</div></div>`;
+const textLink = (label, route, extraClass = '') => `<a class="text-link ${extraClass}" href="${route}">${escapeHTML(label)} <span aria-hidden="true">↗</span></a>`;
+const pageHero = (unused, title, copy, parent = '') => `<section class="page-hero"><div class="shell">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a>${parent ? `<span aria-hidden="true">/</span><span>${escapeHTML(parent)}</span>` : ''}</nav>
+  <h1>${escapeHTML(title)}</h1>${copy ? `<p>${escapeHTML(copy)}</p>` : ''}
+</div></section>`;
+const introHero = (section, parent) => pageHero('', section.title, section.paragraphs[0], parent);
 
 function productVisual(product, eager = false) {
   return product.image
-    ? `<img src="${product.image}" alt="${product.label} — catalogue image" loading="${eager ? 'eager' : 'lazy'}" width="900" height="680">`
+    ? `<img src="${product.image}" class="${product.imageClass || ''}" alt="${escapeHTML(product.label)}" loading="${eager ? 'eager' : 'lazy'}" width="${product.imageWidth || 900}" height="${product.imageHeight || 680}">`
     : '<div class="product-placeholder"><span aria-hidden="true">DB</span><strong>Distribution boards</strong><small>Product photography coming soon</small></div>';
 }
-
-const productCard = (product) => `
-  <a class="product-card" href="#/products/${product.slug}">
-    <span class="number">${product.number}</span>
-    <div class="product-image">${productVisual(product)}</div>
-    <div><h3>${product.label}</h3><p>${product.short}</p><span class="text-link">Explore product <span aria-hidden="true">↗</span></span></div>
+function productCard(product, copy, cta) {
+  return `<a class="product-card" href="#/products/${product.slug}">
+    <span class="number" aria-hidden="true">${product.number}</span><div class="product-image">${productVisual(product)}</div>
+    <div><h3>${escapeHTML(copy.title)}</h3>${paragraphs(copy.paragraphs)}<span class="text-link">${escapeHTML(cta)} <span aria-hidden="true">↗</span></span></div>
   </a>`;
-
-function homePage() {
-  return `
-    <section class="hero"><div class="shell hero-grid">
-      <div class="hero-content">
-        <span class="eyebrow">Industrial Electricals & Controls</span>
-        <h1>Powering industry.<br><span>With precision.</span></h1>
-        <p class="hero-copy">Electrical panels. Intelligent controls. Engineered around the way your operation needs to perform.</p>
-        <div class="button-row"><a class="button button-primary" href="#/products">Explore our products <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#/contact">Discuss a project</a></div>
-        <p class="hero-signature">Stands for quality and commitment.</p>
-      </div>
-      <figure class="hero-media"><img src="${assetUrl('hero-engineering.webp')}" alt="Electrical control panels and industrial engineering" width="1600" height="681" fetchpriority="high"><figcaption><span>POWER · CONTROL · AUTOMATION</span><a href="#/about">Meet IEC ↗</a></figcaption></figure>
-    </div></section>
-    <div class="capability-bar"><div class="shell"><span>Built around your application</span><a href="#/products/power-control-center">Power distribution ↗</a><a href="#/products/motor-control-center">Motor control ↗</a><a href="#/products/automation-panels">Industrial automation ↗</a></div></div>
-    <section class="section"><div class="shell intro-grid">
-      <div class="intro-copy"><span class="eyebrow">Meet your engineering partner</span><h2>Behind every operation.<br>A considered solution.</h2><p>Industrial Electricals & Controls is a Hyderabad-based manufacturer of low-voltage electrical panels and industrial control systems.</p><p>From panel design and assembly to power distribution and automation, IEC configures solutions around electrical loads, operating sequences and site requirements.</p><a class="text-link" href="#/about">Discover IEC ↗</a></div>
-      <div class="intro-visual"><img src="${assetUrl('power-control-center.webp')}" alt="Power control centre panel from the IEC catalogue" loading="lazy" width="900" height="680"><span class="image-caption">Engineered for power distribution and control.</span></div>
-    </div></section>
-    <section class="section section-soft"><div class="shell">
-      <div class="section-head"><div><span class="eyebrow">Our products</span><h2>The right panel.<br>For every requirement.</h2></div><div><p>Nine product families connecting incoming power to final process control. Explore configurations, applications and technical details.</p><a class="text-link" href="#/products">View all products ↗</a></div></div>
-      <div class="product-rail">${products.slice(0, 3).map(productCard).join('')}</div>
-      <a class="text-link range-link" href="#/products">Explore all nine product families ↗</a>
-    </div></section>
-    <section class="section section-navy"><div class="shell">
-      <div class="section-head"><div><span class="eyebrow">Industries & applications</span><h2>Different industries.<br>The same attention to detail.</h2></div><p>Power distribution, motor control and automation shaped around each operating environment.</p></div>
-      <div class="industry-grid">${industries.map(i => `<a class="industry-card" href="#/industries/${i.slug}"><span class="industry-no">${i.number}</span><h3>${i.name}</h3><p>${i.copy}</p></a>`).join('')}</div>
-    </div></section>
-    <section class="section"><div class="shell process-wrap"><div><span class="eyebrow">Engineering & manufacturing</span><h2>From your brief.<br>To the finished build.</h2>
-      <div class="process-list">${[
-        ['Understand & design', 'Define the loads, control philosophy, environment and component requirements.'],
-        ['Engineer & assemble', 'Coordinate the enclosure, busbars, protection, wiring and control interfaces.'],
-        ['Inspect & document', 'Agree the verification requirements and prepare the project documentation.']
-      ].map((s,i)=>`<div class="process-step"><strong>0${i+1}</strong><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('')}</div>
-      <a class="text-link" href="#/about/process">Explore our approach ↗</a></div>
-      <div class="process-visual"><img src="${assetUrl('power-grid.webp')}" alt="Electrical power transmission infrastructure" loading="lazy"></div>
-    </div></section>
-    <section class="section clients-preview"><div class="shell">
-      <div class="section-head"><div><span class="eyebrow">Our clients</span><h2>Connections across industry.</h2></div><a class="text-link" href="#/clients">Explore our client network ↗</a></div>
-      <div class="client-grid">${clients.slice(0,5).map(c=>`<a class="client-card" href="#/clients"><img src="${c.image}" alt="${c.name} logo" loading="lazy"><span>${c.name}</span></a>`).join('')}</div>
-      <p class="caption">Selected organizations listed in IEC’s company brochure.</p>
-    </div></section>
-    ${ctaBand('Let’s build what’s next.', 'Share your application, load list or control requirement. Start a conversation with IEC.', 'Discuss your project')}`;
 }
-
-function ctaBand(title, copy, label = 'Contact IEC') {
-  return `<section class="cta-band"><div class="shell"><div class="cta-panel"><span class="eyebrow">Talk to IEC</span><h2>${title}</h2><p>${copy}</p><div class="button-row"><a class="button button-primary" href="#/contact">${label} <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="tel:${company.phone}">Call ${company.phoneLabel}</a></div></div></div></section>`;
+function infoCards(items, className = 'cards-grid') {
+  return `<div class="${className}">${items.map(item=>`<div class="info-card"><h3>${escapeHTML(item.title)}</h3>${paragraphs(item.paragraphs)}</div>`).join('')}</div>`;
+}
+function logoGrid(items, linked = false) {
+  return `<div class="client-grid">${items.map(item=>`<${linked ? 'a href="#/clients"' : 'div'} class="client-card ${item.image ? '' : 'client-card-text'}">${item.image ? `<img src="${item.image}" alt="${escapeHTML(item.name)}" loading="lazy">` : ''}<span>${escapeHTML(item.name)}</span></${linked ? 'a' : 'div'}>`).join('')}</div>`;
+}
+function clientMarquee() {
+  const group = duplicate => `<div class="client-marquee-group" ${duplicate ? 'aria-hidden="true"' : 'role="list"'}>${clients.map(client=>`<div class="client-card ${client.image ? '' : 'client-card-text'}" role="listitem">${client.image ? `<img src="${client.image}" alt="" width="220" height="65" loading="eager" decoding="async" fetchpriority="low">` : ''}<span>${escapeHTML(client.name)}</span></div>`).join('')}</div>`;
+  return `<div class="client-marquee-shell" data-client-marquee>
+    <div class="client-marquee" tabindex="0" role="region" aria-label="IEC clients">
+      <div class="client-marquee-track" style="--marquee-duration: ${clients.length * 5}s">${group(false)}${group(true)}</div>
+    </div>
+  </div>`;
+}
+function ctaBand(title, copy, label = 'Send an Enquiry', secondary = 'Call Us') {
+  return `<section class="cta-band"><div class="shell"><div class="cta-panel"><h2>${escapeHTML(title)}</h2><p>${escapeHTML(copy)}</p><div class="button-row"><a class="button button-primary" href="#/contact">${escapeHTML(label)} <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="tel:${company.phone}">${escapeHTML(secondary)}</a></div></div></div></section>`;
+}
+const finalCTA = section => ctaBand(section.title, section.paragraphs[0], section.cta, section.secondary);
+function homePage() {
+  const [hero, quick, about, range, sectors, process, customer, cta] = finalContent.home;
+  const heroLines = hero.title.split('\n');
+  return `<section class="hero"><div class="shell hero-grid">
+    <div class="hero-content"><h1>${escapeHTML(heroLines[0])}<br><span>${escapeHTML(heroLines[1])}</span></h1>
+      <p class="hero-copy">${escapeHTML(hero.paragraphs[0])}</p>
+      <div class="button-row"><a class="button button-primary" href="#/products">${escapeHTML(hero.cta)} <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#/contact">${escapeHTML(hero.secondary)}</a></div>
+    </div><figure class="hero-media"><img src="${assetUrl('hero-engineering.webp')}" alt="Industrial Electricals & Controls" width="1600" height="681" fetchpriority="high"></figure>
+  </div></section>
+  <div class="capability-bar"><div class="shell"><span>${escapeHTML(quick.label)}</span>${quick.cards.map((card,index)=>`<a href="#/products/${['power-control-center','motor-control-center','automation-panels'][index]}">${escapeHTML(card.title)} <span aria-hidden="true">↗</span></a>`).join('')}</div></div>
+  <section class="section"><div class="shell"><div class="intro-grid"><div class="intro-copy">${heading(about)}${paragraphs(about.paragraphs)}</div><div class="intro-visual"><img src="${assetUrl('power-control-center.webp')}" alt="Power Control Centre (PCC) Panels" loading="lazy" width="900" height="680"></div></div><div class="section-cta">${textLink(about.cta, '#/about')}</div></div></section>
+  <section class="section"><div class="shell">${sectionHead(range)}<div class="product-rail">${range.cards.map((card,index)=>productCard(products[index],card,range.cardCTA)).join('')}</div><div class="section-cta">${textLink(range.cta, '#/products')}</div></div></section>
+  <section class="section"><div class="shell">${sectionHead(sectors)}<div class="industry-grid">${sectors.cards.map((card,index)=>`<a class="industry-card" href="#/industries/${['manufacturing','solar-renewable','pharma-chemical-food','water-wastewater','material-handling','utilities-energy'][index]}"><h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}</a>`).join('')}</div></div></section>
+  <section class="section"><div class="shell"><div class="process-wrap"><div>${heading(process)}${paragraphs(process.paragraphs)}<div class="process-list">${process.cards.map((card,index)=>`<div class="process-step"><strong aria-hidden="true">0${index+1}</strong><div><h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}</div></div>`).join('')}</div></div><div class="process-visual"><img src="${assetUrl('power-grid.webp')}" alt="Electrical power infrastructure" loading="lazy"></div></div><div class="section-cta">${textLink(process.cta, '#/about/process')}</div></div></section>
+  <section class="section"><div class="shell">${sectionHead(customer)}${clientMarquee()}<div class="section-cta">${textLink(customer.cta, '#/clients')}</div></div></section>
+  ${finalCTA(cta)}`;
 }
 
 function projectFootprintSection() {
-  return `<section class="section footprint-section" aria-labelledby="footprint-title">
-    <div class="shell">
-      <div class="footprint-heading">
-        <div><span class="eyebrow">Project footprint</span><h2 id="footprint-title">Engineered here. Delivered across borders.</h2></div>
-        <p>Explore demonstration locations showing how IEC project deliveries can be presented across India and international markets.</p>
-      </div>
-      <div class="footprint-panel">
-        <div class="footprint-intro">
-          <span class="demo-badge"><i aria-hidden="true"></i> Sample project data</span>
-          <h3>One view of a growing delivery network.</h3>
-          <p>Use the filters, select a marker for project details, or zoom and pan the map. These locations will be replaced with verified project information from IEC.</p>
-          <div class="map-filters" aria-label="Filter project locations">
-            <button type="button" class="map-filter active" data-map-filter="all" aria-pressed="true">All locations</button>
-            <button type="button" class="map-filter" data-map-filter="india" aria-pressed="false">India</button>
-            <button type="button" class="map-filter" data-map-filter="international" aria-pressed="false">International</button>
-          </div>
-          <div class="map-legend" aria-label="Map legend">
-            <span><i class="legend-dot india" aria-hidden="true"></i> India sample</span>
-            <span><i class="legend-dot international" aria-hidden="true"></i> International sample</span>
-          </div>
-        </div>
-        <div class="project-map-wrap">
-          <div id="project-map" class="project-map" role="region" aria-label="Interactive map of sample IEC project locations" tabindex="0">
-            <div class="map-loading"><span aria-hidden="true"></span> Loading project map…</div>
-          </div>
-          <p class="map-instruction">Use <strong>+</strong>/<strong>−</strong>, scroll or a two-finger trackpad gesture while hovering the map. Pinch with two fingers on mobile.</p>
-        </div>
-      </div>
-    </div>
-  </section>`;
+  const reach = finalContent.company[3];
+  const labels = reach['Map Filters'].split(' | ');
+  return `<section class="section footprint-section" aria-labelledby="footprint-title"><div class="shell">
+    <div class="footprint-heading"><div><h2 id="footprint-title">${escapeHTML(reach.title)}</h2></div>${paragraphs(reach.paragraphs)}</div>
+    <div class="footprint-panel"><div class="footprint-intro">
+      <span class="demo-badge"><i aria-hidden="true"></i> Sample project data</span>
+      <h3>${escapeHTML(reach['Map Heading'])}</h3><p>${escapeHTML(reach['Map Supporting Text'])}</p>
+      <div class="map-filters" aria-label="Filter project locations">${labels.map((label,index)=>`<button type="button" class="map-filter ${index===0?'active':''}" data-map-filter="${['all','india','international'][index]}" aria-pressed="${index===0}">${escapeHTML(label)}</button>`).join('')}</div>
+      <div class="map-legend"><span><i class="legend-dot india" aria-hidden="true"></i> India sample</span><span><i class="legend-dot international" aria-hidden="true"></i> International sample</span></div>
+    </div><div class="project-map-wrap"><div id="project-map" class="project-map" role="region" aria-label="Interactive map of sample IEC project locations" tabindex="0"><div class="map-loading"><span aria-hidden="true"></span> Loading project map…</div></div><p class="map-instruction">Use <strong>+</strong>/<strong>−</strong>, scroll or a two-finger trackpad gesture while hovering the map. Pinch with two fingers on mobile.</p></div></div>
+  </div></section>`;
 }
-
 function aboutPage(section = 'company') {
-  const infoCards = items => items.map((v,i)=>`<div class="info-card"><b>${String(i+1).padStart(2,'0')}</b><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('');
-  const content = {
-    company: {
-      eyebrow: 'About IEC', title: 'Stands for quality and commitment.',
-      copy: 'Industrial Electricals & Controls. Electrical panel manufacturing and industrial control solutions, based in Hyderabad.',
-      body: `<section class="section"><div class="shell story-grid"><div class="story-copy"><span class="eyebrow">Our company</span><h2>Engineering begins with understanding.</h2><p>IEC focuses on low-voltage electrical panel manufacturing and industrial electrical controls, bringing together panel design, assembly, power distribution and automation.</p><p>Our range includes MCC, PCC, PLC, APFC, automation, draw-out and circuit breaker panels, distribution boards and custom-built control systems.</p><p>Each project starts with its application: electrical loads, operating sequences, protection requirements and the installation environment. These requirements guide the configuration, component selection and documentation.</p><a class="text-link" href="#/about/process">Explore our manufacturing approach ↗</a></div><div class="story-media"><img src="${assetUrl('power-control-center.webp')}" alt="Power control centre panel from IEC’s catalogue" loading="lazy" width="900" height="680"></div></div></section>
-      <section class="section"><div class="shell"><div class="section-head"><div><span class="eyebrow">Our approach</span><h2>Considered at every stage.</h2></div><p>Practical electrical engineering, from the initial requirement to the project-specific assembly.</p></div><div class="value-grid">${infoCards([
-        ['Application-led design', 'Configurations shaped around electrical loads, operating conditions and site needs.'],
-        ['Connected capabilities', 'Power distribution, motor control, protection and automation within a coordinated project.'],
-        ['Maintainable systems', 'Organized wiring, clear circuit identification and access considered in the design.'],
-        ['Project documentation', 'Component schedules, drawings and verification requirements agreed for the installation.']
-      ])}</div></div></section>${projectFootprintSection()}`
-    },
-    process: {
-      eyebrow: 'Engineering & manufacturing', title: 'A clear path from brief to build.',
-      copy: 'Design, fabrication, assembly, inspection and dispatch brought together around your project requirements.',
-      body: `<section class="section"><div class="shell"><div class="section-head"><div><span class="eyebrow">Manufacturing approach</span><h2>Details make the difference.</h2></div><p>Scope, component selection and verification are agreed for the specific panel and installation.</p></div><div class="cards-grid">${infoCards([
-        ['Requirement & design', 'Review the load list, single-line diagram, control philosophy and site conditions.'],
-        ['Engineering & BOM', 'Develop the panel layout, circuit design and project-specific bill of materials.'],
-        ['Sheet metal fabrication', 'Prepare the enclosure and compartments for the selected mounting and protection requirements.'],
-        ['Busbar processing', 'Configure busbars and connections to suit the approved electrical design.'],
-        ['Assembly & wiring', 'Integrate switching, protection, control equipment and clearly identified wiring.'],
-        ['Testing & inspection', 'Check the assembly against the agreed project specification and verification plan.'],
-        ['Quality assurance', 'Review inspection results and required technical documentation.'],
-        ['Packing & dispatch', 'Prepare the completed assembly and accompanying documents for delivery.']
-      ])}</div></div></section>`
-    },
-    quality: {
-      eyebrow: 'Quality & certifications', title: 'Quality begins with a clear specification.',
-      copy: 'The right design basis, agreed verification and traceable project documentation.',
-      body: `<section class="section"><div class="shell"><div class="section-head"><div><span class="eyebrow">Standards & verification</span><h2>Define the requirement.<br>Verify the assembly.</h2></div><p>Relevant standards depend on the panel type, installation and project specification. The following are reference standards, not a declaration of IEC company certification.</p></div><div class="cards-grid">${infoCards([
-        ['IEC 61439-1', 'General rules for low-voltage switchgear and controlgear assemblies.'],
-        ['IEC 61439-2', 'Requirements for power switchgear and controlgear assemblies.'],
-        ['IEC 60947 series', 'Reference requirements for low-voltage switching and control devices.'],
-        ['IEC 60204-1', 'Electrical equipment of machinery, where applicable to the installation.'],
-        ['Applicable IS/IEC standards', 'The applicable edition and Indian requirements must be agreed for the project.'],
-        ['Project verification', 'Confirm design verification, routine verification and supporting test documentation for the specified assembly.']
-      ])}</div><div class="technical-note"><strong>Certification and test documentation</strong><p>Ask IEC for the relevant certificates and test reports, including their scope, issuing authority and validity. Certification claims and document downloads will be added only after the supporting records have been verified.</p></div></div></section>`
-    }
-  }[section];
-  if (!content) return notFound();
-  return pageHero(content.eyebrow, content.title, content.copy, 'About') + content.body + ctaBand('Let’s engineer the right panel.', 'Discuss the application, technical scope and documentation your project needs.', 'Discuss your project');
+  const sections = finalContent[section];
+  if (!['company','process','quality'].includes(section) || !sections) return notFound();
+  let html = introHero(sections[0], 'About');
+  if (section === 'company') {
+    const overview = sections[1];
+    html += `<section class="section"><div class="shell story-grid"><div class="story-copy">${heading(overview)}${paragraphs(overview.paragraphs)}</div><div class="story-media"><img src="${assetUrl('power-control-center.webp')}" alt="Power Control Centre (PCC) Panels" loading="lazy" width="900" height="680"></div></div></section>`;
+    html += `<section class="section"><div class="shell">${sectionHead(sections[2])}${infoCards(sections[2].cards,'value-grid')}</div></section>`;
+    html += projectFootprintSection() + finalCTA(sections[4]);
+  } else if (section === 'process') {
+    html += `<section class="section"><div class="shell">${sectionHead(sections[1])}${infoCards(sections[1].cards)}</div></section>` + finalCTA(sections[2]);
+  } else {
+    html += `<section class="section"><div class="shell">${sectionHead(sections[1])}${infoCards(sections[1].cards,'value-grid')}</div></section>
+    <section class="section"><div class="shell">${sectionHead(sections[2])}<ul class="document-categories">${sections[2]['Document Categories'].map(item=>`<li>${escapeHTML(item)}</li>`).join('')}</ul></div></section>
+    <section class="section"><div class="shell content-prose">${heading(sections[3])}${paragraphs(sections[3].paragraphs)}</div></section>` + finalCTA(sections[4]);
+  }
+  return html;
+}
+function productsPage(slug) {
+  if (slug === 'distribution-boards') return legacyDistributionPage(slug);
+  if (!slug) {
+    const sections = finalContent.products;
+    return introHero(sections[0], 'Products') + `<section class="section"><div class="shell">${sectionHead(sections[1])}<div class="product-rail">${sections[1].cards.map((card,index)=>productCard(products[index],card,sections[1].cardCTA)).join('')}${productCard(distributionBoard, { title: distributionBoard.label, paragraphs: [distributionBoard.short] }, sections[1].cardCTA)}</div></div></section>` + finalCTA(sections[2]);
+  }
+  const sections = finalContent[slug], product = products.find(p=>p.slug===slug);
+  if (!sections || !product) return notFound();
+  return introHero(sections[0], 'Products') +
+    `<section class="section"><div class="shell detail-grid"><div class="detail-media">${productVisual(product,true)}</div><div class="detail-copy">${heading(sections[1])}${paragraphs(sections[1].paragraphs)}</div></div></section>
+    <section class="section"><div class="shell">${sectionHead(sections[2])}${infoCards(sections[2].cards,'value-grid')}</div></section>
+    <section class="section"><div class="shell">${sectionHead(sections[3])}${infoCards(sections[3].cards)}</div></section>` + finalCTA(sections[4]);
 }
 
-function productsPage(slug) {
-  if (!slug) {
-    return pageHero('Our products', 'Power. Control. Possibility.', 'Nine electrical panel families, configured for your application. Explore features, technical options and typical uses.') + `
-      <section class="section"><div class="shell"><div class="product-rail">${products.map(productCard).join('')}</div></div></section>` + ctaBand('Which panel fits your project?', 'Share your single-line diagram, load list or control requirement with IEC.', 'Get product guidance');
-  }
-  const p = products.find(item => item.slug === slug);
+function legacyDistributionPage(slug) {
+  const p = slug === distributionBoard.slug ? distributionBoard : null;
   if (!p) return notFound();
   const rows = [];
   for (let i = 0; i < p.specifications.length; i += 2) rows.push(`<tr><th scope="row">${p.specifications[i]}</th><td>${p.specifications[i + 1]}</td></tr>`);
   return pageHero('IEC product range', p.name, p.short, 'Products') + `
-    <section class="section"><div class="shell detail-grid"><div class="detail-media">${productVisual(p, true)}</div><div class="detail-copy"><span class="eyebrow">${p.number} / ${String(products.length).padStart(2,'0')}</span><h2>Designed around your operation.</h2><p>${p.intro}</p><div class="button-row"><a class="button button-primary" href="#/contact">Discuss this product ↗</a><a class="button button-secondary" href="#/products">All products</a></div></div></div></section>
+    <section class="section"><div class="shell detail-grid"><div class="detail-media distribution-board-media">${productVisual(p, true)}</div><div class="detail-copy"><span class="eyebrow">${p.number} / ${String(products.length).padStart(2,'0')}</span><h2>Designed around your operation.</h2><p>${p.intro}</p><div class="button-row"><a class="button button-primary" href="#/contact">Discuss this product ↗</a><a class="button button-secondary" href="#/products">All products</a></div></div></div></section>
     <section class="section"><div class="shell product-information"><div><span class="eyebrow">Features & benefits</span><h2>Built for the details.</h2><ul class="bullet-list">${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div><div><span class="eyebrow">Typical applications</span><h2>Where it works.</h2><p>${p.applicationText}</p><h3>Components & configuration</h3><p>${p.components}</p><p class="caption">Component makes and models are selected against the approved bill of materials and IEC’s confirmed supply and support capability. No brand partnership is implied.</p></div></div></section>
     <section class="section"><div class="shell"><div class="section-head"><div><span class="eyebrow">Technical overview</span><h2>Configuration, made clear.</h2></div><p>Illustrative options from the product brief. Final ratings, fault levels, protection, compliance and availability require IEC’s project-specific engineering confirmation.</p></div><table class="spec-table"><caption>${p.label} — illustrative configurations, not guaranteed ratings</caption><tbody>${rows.join('')}</tbody></table></div></section>` + ctaBand('Let’s define your configuration.', 'Talk to IEC about ratings, layout, component preferences and control requirements.', 'Send your requirement');
 }
 
+
+function relevantProduct(title) {
+  if (/Distribution Board/i.test(title)) return distributionBoard;
+  if (/MCC|Motor Control Centre/i.test(title)) return products[0];
+  if (/PCC|Power Control Centre/i.test(title)) return products[1];
+  if (/PLC/i.test(title)) return products[2];
+  if (/APFC/i.test(title)) return products[3];
+  if (/Automation/i.test(title)) return products[4];
+  if (/Breaker/i.test(title)) return products[6];
+  return products[7];
+}
 function industriesPage(slug) {
   if (!slug) {
-    return pageHero('Industries', 'Electrical solutions shaped by the application.', 'IEC serves industrial, commercial and infrastructure projects with practical power, motor-control and automation expertise.') + `
-      <section class="section section-navy"><div class="shell"><div class="section-head"><div><span class="eyebrow">Applications</span><h2>Explore by operating environment.</h2></div><p>Each industry page connects typical site needs to the relevant IEC solution families.</p></div><div class="industry-grid">${industries.map(i => `<a class="industry-card" href="#/industries/${i.slug}"><span class="industry-no">${i.number}</span><h3>${i.name}</h3><p>${i.copy}</p></a>`).join('')}</div></div></section>` + ctaBand('Your application may be unique. That’s the point.', 'IEC’s custom engineering process begins with how your plant actually works.', 'Discuss an application');
+    const sections = finalContent.industries;
+    const industrySlugs = ['manufacturing','solar-renewable','pharma-chemical-food','water-wastewater','material-handling','utilities-energy'];
+    return introHero(sections[0], 'Industries') + `<section class="section"><div class="shell">${sectionHead(sections[1])}<div class="industry-grid">${sections[1].cards.map((card,index)=>`<a class="industry-card" href="#/industries/${industrySlugs[index]}"><h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}<span class="text-link">${escapeHTML(sections[1].cardCTA)}</span></a>`).join('')}</div></div></section>` + finalCTA(sections[2]);
   }
-  const i = industries.find(item => item.slug === slug);
-  if (!i) return notFound();
-  return pageHero('Industry application', i.name, i.copy, 'Industries') + `
-    <section class="section"><div class="shell detail-grid"><div class="detail-copy"><span class="eyebrow">Application ${i.number}</span><h2>Connect power, control and performance.</h2><p>IEC combines the relevant distribution, motor-control, automation and custom-engineering capabilities around the site’s operating priorities.</p><ul class="bullet-list">${i.solutions.map(s => `<li>${s}</li>`).join('')}</ul><div class="button-row"><a class="button button-primary" href="#/contact">Discuss this application <span>↗</span></a><a class="button" href="#/industries" style="border-color:var(--line)">All industries</a></div></div><div class="process-visual" ><img src="${assetUrl('power-grid.webp')}" alt="Power infrastructure for ${i.name}"></div></div></section>
-    <section class="section section-soft"><div class="shell"><div class="section-head"><div><span class="eyebrow">Relevant capabilities</span><h2>Start with the system you need.</h2></div><p>IEC can coordinate multiple product families within one project.</p></div><div class="product-directory">${products.slice(0,4).map(p=>`<a class="directory-card" href="#/products/${p.slug}"><img src="${p.image}" alt="${p.name}" loading="lazy"><div><h3>${p.name}</h3><p>${p.short}</p><span class="text-link">Explore <span>↗</span></span></div></a>`).join('')}</div></div></section>` + ctaBand('Bring IEC into the project conversation.', 'Share the application, load and operating context to begin.', 'Contact IEC');
+  const industry = industries.find(item=>item.slug===slug), sections = finalContent[slug];
+  if (!industry || !sections) return notFound();
+  return introHero(sections[0], 'Industries') +
+    `<section class="section"><div class="shell story-grid"><div class="story-copy">${heading(sections[1])}${paragraphs(sections[1].paragraphs)}</div><div class="process-visual"><img src="${assetUrl('power-grid.webp')}" alt="${escapeHTML(industry.name)}" loading="lazy"></div></div></section>
+    <section class="section"><div class="shell">${sectionHead(sections[2])}${infoCards(sections[2].cards,'value-grid')}</div></section>
+    <section class="section"><div class="shell">${sectionHead(sections[3])}<div class="product-directory">${sections[3].cards.map(card=>{ const product = relevantProduct(card.title); return `<a class="directory-card" href="#/products/${product.slug}"><div class="directory-visual">${productVisual(product)}</div><div><h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}</div></a>`; }).join('')}</div>${textLink(sections[3].cardCTA || sections[3].cta, '#/products', 'range-link')}</div></section>` + finalCTA(sections[4]);
 }
-
 function clientsPage() {
-  return pageHero('Our clients', 'Trusted across industry and infrastructure.', 'IEC’s brochure highlights relationships spanning manufacturing, pharmaceuticals, infrastructure, public-sector and engineering organizations.') + `
-    <section class="section section-soft"><div class="shell"><div class="section-head"><div><span class="eyebrow">Selected organizations</span><h2>A diverse client landscape.</h2></div><p>Logos shown here are reproduced from the company brochure. Their presence indicates a listed client relationship and does not imply endorsement.</p></div><div class="client-grid">${clients.map(c => `<div class="client-card"><img src="${c.image}" alt="${c.name} logo" loading="lazy"><span>${c.name}</span></div>`).join('')}</div></div></section>
-    <section class="section"><div class="shell"><div class="testimonial-note"><div><span class="eyebrow">Client testimonials</span><h2>Approved project stories are being prepared.</h2><p>IEC can publish verified client quotes and project outcomes here once approval is received. No placeholder endorsements have been presented as real testimonials.</p></div><span class="pending-badge">Awaiting client approval</span></div></div></section>` + ctaBand('Join IEC’s growing client network.', 'Start with a clear requirement and a responsive engineering conversation.', 'Talk to IEC');
+  const sections = finalContent.clients;
+  return introHero(sections[0], 'Our Clients') +
+    `<section class="section"><div class="shell">${sectionHead(sections[1])}${logoGrid(clients)}</div></section>
+    <section class="section"><div class="shell">${sectionHead(sections[2])}${logoGrid(brands)}</div></section>` + finalCTA(sections[3]);
 }
 
 function contactPage() {
@@ -560,40 +429,46 @@ function contactPage() {
       ${contact('↗', 'Landline', company.landlineLabel, `tel:${company.landline}`)}
       ${contact('W', 'WhatsApp', 'Start a conversation', company.whatsapp, true)}
       ${company.email ? contact('@', 'Email', company.email, `mailto:${company.email}`) : '<div class="contact-card"><b aria-hidden="true">@</b><div><small>Email</small><strong>New company email coming soon</strong><p class="caption">Please call or WhatsApp the team for now.</p></div></div>'}
-      ${contact('↗', 'Visit IEC', 'Hyderabad, Telangana — view location', company.location, true)}
+      ${contact('↗', 'Address', company.address, company.location, true)}
     </div></div>
     <form class="contact-form" id="contact-form"><h2>Share your project brief.</h2><p>${company.email ? 'Prepare a message in your email app.' : 'Prepare a message in WhatsApp. Review it before you send.'}</p>
       <div class="field-grid two"><div class="field"><label for="name">Name *</label><input id="name" name="name" required autocomplete="name" maxlength="120"></div><div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" maxlength="180"></div></div>
       <div class="field-grid two"><div class="field"><label for="email">Work email *</label><input id="email" type="email" name="email" required autocomplete="email" maxlength="254"></div><div class="field"><label for="phone">Phone</label><input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="40"></div></div>
-      <div class="field"><label for="interest">Requirement</label><select id="interest" name="interest"><option>Electrical panel requirement</option>${products.map(p=>`<option>${p.label}</option>`).join('')}<option>General enquiry</option></select></div>
+      <div class="field"><label for="interest">Requirement</label><select id="interest" name="interest"><option>Electrical panel requirement</option>${[...products, distributionBoard].map(p=>`<option>${escapeHTML(p.label)}</option>`).join('')}<option>General enquiry</option></select></div>
       <div class="field"><label for="message">Project details *</label><textarea id="message" name="message" required maxlength="4000" placeholder="Application, ratings, quantity, location and timeline."></textarea></div>
       <div class="button-row"><button class="button button-primary" type="submit">${company.email ? 'Prepare email' : 'Continue to WhatsApp'} <span aria-hidden="true">↗</span></button></div><p class="form-note">This website does not store your form data. ${company.email ? 'Your email app handles sending.' : 'WhatsApp opens with your brief; nothing is sent automatically.'}</p>
-    </form></div></section>`;
+    </form></div></section><section class="section"><div class="shell"><div class="office-map"><iframe title="Industrial Electricals & Controls, Jeedimetla, Hyderabad" src="https://www.google.com/maps?q=${encodeURIComponent(company.address)}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>`;
 }
+
 
 function notFound() {
   return pageHero('404', 'This circuit doesn’t go anywhere.', 'The page you requested could not be found.') + `<section class="section"><div class="shell"><a class="button button-primary" href="#/">Return home</a></div></section>`;
 }
 
 function footer() {
-  return `<div class="shell"><div class="footer-grid"><div class="footer-brand"><img src="${assetUrl('iec-logo.webp')}" alt="IEC" width="106" height="70"><h3>Industrial Electricals & Controls</h3><p>Stands for quality and commitment.</p><p>Low-voltage electrical panels, power distribution and industrial controls. Hyderabad, India.</p><a class="text-link" href="#/contact">Let’s talk about your project ↗</a></div><div class="footer-nav"><div><h3>Explore</h3><a href="#/about">About IEC</a><a href="#/about/quality">Quality & standards</a><a href="#/industries">Industries</a><a href="#/products">All products</a><a href="#/clients">Our clients</a></div><div><h3>Products</h3>${products.slice(0,5).map(p=>`<a href="#/products/${p.slug}">${p.label}</a>`).join('')}</div><div><h3>Contact</h3><a href="tel:${company.phone}">${company.phoneLabel}</a><a href="tel:${company.additionalPhone}">${company.additionalPhoneLabel}</a><a href="tel:${company.landline}">${company.landlineLabel}</a><a href="${company.whatsapp}" target="_blank" rel="noreferrer">WhatsApp ↗</a><a href="${company.location}" target="_blank" rel="noreferrer">Find us ↗</a></div></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Industrial Electricals & Controls.</span><span>Power · Control · Automation</span></div></div>`;
+  const copy = finalContent.home[8];
+  const quickRoutes = ['#/','#/about','#/products','#/industries','#/clients','#/contact'];
+  const productRoutes = [products[0],products[1],products[2],products[3],products[4],products[7]];
+  return `<div class="shell"><div class="footer-grid"><div class="footer-brand"><img src="${assetUrl('iec-logo.webp')}" alt="IEC" width="106" height="70"><h3>${escapeHTML(copy['Company Name'])}</h3><p>${escapeHTML(copy.Tagline)}</p><p>${escapeHTML(copy['Company Description'])}</p></div>
+  <div class="footer-nav"><div><h3>Quick Links</h3>${copy['Quick Links'].map((label,index)=>`<a href="${quickRoutes[index]}">${escapeHTML(label)}</a>`).join('')}</div>
+  <div><h3>Our Products</h3>${copy['Our Products'].map((label,index)=>`<a href="#/products/${productRoutes[index].slug}">${escapeHTML(label)}</a>`).join('')}</div>
+  <div><h3>Contact Information</h3><a href="${company.location}" target="_blank" rel="noreferrer">${escapeHTML(copy.Address)}</a><a href="tel:${company.phone}">Phone / WhatsApp: ${escapeHTML(copy['Phone / WhatsApp'])}</a><a href="tel:${company.additionalPhone}">Additional Phone: ${escapeHTML(copy['Additional Phone'])}</a><a href="tel:${company.landline}">Landline: ${escapeHTML(copy.Landline)}</a></div></div></div>
+  <div class="footer-bottom"><span>${escapeHTML(copy.Copyright)}</span></div></div>`;
 }
-
 function menuMarkup() {
-  const group = (title, links) => `<details class="mobile-group"><summary>${title}</summary><div class="mobile-subnav">${links.map(l => `<a href="${l[1]}">${l[0]}</a>`).join('')}</div></details>`;
-  return `<a href="#/">Home <span aria-hidden="true">↗</span></a>${group('About IEC', aboutLinks)}${group('Industries', industryLinks)}${group('Products', productLinks)}<a href="#/clients">Our Clients <span aria-hidden="true">↗</span></a><a href="#/contact">Contact Us <span aria-hidden="true">↗</span></a><div class="mobile-contact"><strong>Have a project requirement?</strong><p>Call ${company.phoneLabel} or start a conversation.</p><a class="button button-primary" href="${company.whatsapp}" target="_blank" rel="noreferrer">Open WhatsApp ↗</a></div>`;
+  const group = (title, links) => `<details class="mobile-group"><summary>${title}</summary><div class="mobile-subnav">${links.map(l => `<a href="${l[1]}">${escapeHTML(l[0])}</a>`).join('')}</div></details>`;
+  const cta = finalContent.home[7];
+  return `${group('About Us', aboutLinks)}${group('Industries', industryLinks)}${group('Our Products', productLinks)}<a href="#/clients">Our Clients <span aria-hidden="true">↗</span></a><a href="#/contact">Contact Us <span aria-hidden="true">↗</span></a><div class="mobile-contact"><strong>${escapeHTML(cta.title)}</strong><div class="button-row"><a class="button button-primary" href="#/contact">${escapeHTML(cta.cta)}</a><a class="button button-secondary" href="tel:${company.phone}">${escapeHTML(cta.secondary)}</a></div></div>`;
 }
-
 function megaMarkup(key) {
   const config = {
-    about: ['About IEC', 'Get to know the company, manufacturing approach and quality credentials.', aboutLinks],
-    industries: ['Industries', 'Explore electrical solutions shaped around specific operating environments.', industryLinks],
-    products: ['Products', 'Browse nine product families for power, control and automation.', productLinks]
+    about: ['About Us', finalContent.company[0].paragraphs[0], aboutLinks],
+    industries: ['Industries', finalContent.industries[0].paragraphs[0], industryLinks],
+    products: ['Our Products', finalContent.products[0].paragraphs[0], productLinks]
   }[key];
   if (!config) return '';
-  return `<div class="mega-inner"><div class="mega-intro"><span class="eyebrow">Explore</span><h2>${config[0]}</h2><p>${config[1]}</p></div><div class="mega-links">${config[2].map(l=>`<a class="mega-link" href="${l[1]}"><b>${l[0]}</b><span>↗</span></a>`).join('')}</div></div>`;
+  return `<div class="mega-inner"><div class="mega-intro"><h2>${config[0]}</h2><p>${escapeHTML(config[1])}</p></div><div class="mega-links">${config[2].map(l=>`<a class="mega-link" href="${l[1]}"><b>${escapeHTML(l[0])}</b><span aria-hidden="true">↗</span></a>`).join('')}</div></div>`;
 }
-
 function render() {
   const path = currentRouteParts();
   let html;
@@ -609,7 +484,9 @@ function render() {
   document.querySelector('#site-footer').innerHTML = footer();
   document.querySelector('#mobile-menu').innerHTML = menuMarkup();
   applyCleanRoutes();
-  document.title = `${path.length ? document.querySelector('h1')?.textContent + ' | ' : ''}IEC`;
+  document.title = `${document.querySelector('h1')?.textContent || 'IEC'} | Industrial Electricals & Controls`;
+  const description = document.querySelector('.page-hero p, .hero-copy');
+  if (description) document.querySelector('meta[name="description"]').content = description.textContent;
   bindPageEvents();
 }
 
