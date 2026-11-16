@@ -322,7 +322,7 @@ function homePage() {
     <div class="hero-content"><h1>${escapeHTML(heroLines[0])}<br><span>${escapeHTML(heroLines[1])}</span></h1>
       <p class="hero-copy">${escapeHTML(hero.paragraphs[0])}</p>
       <div class="button-row"><a class="button button-primary" href="#/products">${escapeHTML(hero.cta)} <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#/contact">${escapeHTML(hero.secondary)}</a></div>
-    </div><figure class="hero-media"><img src="${assetUrl('hero-engineering.webp')}" alt="Industrial Electricals & Controls" width="1600" height="681" fetchpriority="high"></figure>
+    </div><figure class="hero-media"><img src="${assetUrl('hero-engineering.webp')}" alt="Aerial view of a blue-and-white IEC delivery truck on a forest road" width="1024" height="1024" fetchpriority="high"></figure>
   </div></section>
   <div class="capability-bar"><div class="shell"><span>${escapeHTML(quick.label)}</span>${quick.cards.map((card,index)=>`<a href="#/products/${['power-control-center','motor-control-center','automation-panels'][index]}">${escapeHTML(card.title)} <span aria-hidden="true">↗</span></a>`).join('')}</div></div>
   <section class="section"><div class="shell"><div class="intro-grid"><div class="intro-copy">${heading(about)}${paragraphs(about.paragraphs)}</div><div class="intro-visual"><img src="${assetUrl('power-control-center.webp')}" alt="Power Control Centre (PCC) Panels" loading="lazy" width="900" height="680"></div></div><div class="section-cta">${textLink(about.cta, '#/about')}</div></div></section>

@@ -59,7 +59,7 @@ body.menu-open .whatsapp-fab { visibility: hidden; }
 .hero-copy { max-width: 500px; margin: 0; font-size: 16px; line-height: 1.7; }
 .hero-signature { margin: 22px 0 0; font-size: 12px; }
 .hero-media { min-width: 0; margin: 0; overflow: hidden; }
-.hero-media img { width: 100%; aspect-ratio: 1.45; height: auto; object-fit: cover; object-position: 43% center; border-radius: 24px; }
+.hero-media img { width: 100%; aspect-ratio: 1.45; height: auto; object-fit: cover; object-position: center; border-radius: 24px; }
 .hero-media figcaption { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 0 0; color: var(--muted); font-size: 9px; letter-spacing: .09em; }
 .hero-media figcaption a { color: var(--azure-dark); font-size: 12px; font-weight: 650; letter-spacing: 0; white-space: nowrap; }
 .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 25px; }

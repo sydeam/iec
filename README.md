@@ -29,6 +29,14 @@ There are 25 distinct clients and ten component brands. The 19 client logos and 
 
 Existing product photography is retained. Distribution Boards uses the supplied `assets/distribution-boards.jpeg` image on its product card, detail page and relevant industry pages.
 
+### Homepage hero image
+
+`assets/hero-engineering.webp` is an original AI-generated IEC truck photograph, replacing the previous hero asset. It was created using the built-in image-generation tool and optimized to a 1024 × 1024 WebP. The homepage preloads it and retains responsive crops and rounded corners. This is an illustrative brand image, not a photograph of an actual IEC delivery.
+
+Generation prompt:
+
+> Create an original premium commercial photograph for the homepage of Industrial Electricals & Controls (IEC). Square composition, photorealistic true overhead drone view of a blue-and-white articulated container truck driving along a gently winding dark asphalt road through dense, lush green forest. The cab is azure blue. The long white container has a restrained azure-blue stripe and the exact large bold blue letters "IEC" painted clearly on its roof, readable from above. No red paint. Place the entire truck near the centre, slightly below centre, occupying about 45 percent of the image width; keep it fully inside the central area so landscape and square crops both work. The road curves diagonally through the middle, surrounded by rich natural foliage, realistic textures and soft daylight. Sophisticated editorial photography, convincing scale and perspective. No other words, logos, watermarks, borders or website interface. Do not reproduce a Danfoss image; create a distinct original scene.
+
 Edit the `company` object near the top of `app.js` to update contact details:
 
 - Primary phone / WhatsApp: +91 8500236688.
