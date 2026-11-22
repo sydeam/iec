@@ -34,12 +34,21 @@ const company = {
 };
 
 const productSlugs = ["motor-control-center","power-control-center","programmable-logic-control","automatic-power-factor-correction","automation-panels","draw-out-panels","breaker-panels","specialised-panels"];
+const productImageSizes = {
+  "motor-control-center": [1454, 1082], "power-control-center": [1451, 1084],
+  "programmable-logic-control": [1450, 1085], "automatic-power-factor-correction": [1452, 1083],
+  "automation-panels": [1451, 1084], "draw-out-panels": [1463, 1075],
+  "breaker-panels": [1412, 1114], "specialised-panels": [1415, 1112]
+};
 const products = productSlugs.map((slug, index) => ({
   slug,
   name: finalContent[slug][0].title,
   label: finalContent.products[1].cards[index].title,
   short: finalContent.products[1].cards[index].paragraphs[0],
   image: assetUrl(`${slug}.webp`),
+  imageWidth: productImageSizes[slug][0],
+  imageHeight: productImageSizes[slug][1],
+  imageClass: 'panel-product-art',
   number: String(index + 1).padStart(2, '0')
 }));
 // No replacement copy was supplied for this existing page.
@@ -107,6 +116,18 @@ const industries = [
     "name": "Utilities & Energy Management"
   }
 ];
+const industryVisuals = {
+  manufacturing: { image: 'industries/manufacturing.webp', alt: 'Technician wiring an industrial electrical panel', width: 1100, height: 1100 },
+  'solar-renewable': { image: 'industries/solar-renewable.webp', alt: 'Solar panels and electrical control equipment', width: 1100, height: 619 },
+  'pharma-chemical-food': { image: 'industries/pharma-chemical-food.webp', alt: 'Stainless process equipment in a clean manufacturing facility', width: 1100, height: 563 },
+  'water-wastewater': { image: 'industries/water-wastewater.webp', alt: 'Water treatment basins, pumps and plant controls', width: 1100, height: 619 },
+  'material-handling': { image: 'industries/material-handling.webp', alt: 'Conveyor systems and motor equipment in a warehouse', width: 1100, height: 619 },
+  'utilities-energy': { image: 'industries/utilities-energy.webp', alt: 'Electrical substation switchgear and utility equipment', width: 1100, height: 619 }
+};
+function industryVisual(slug, decorative = false) {
+  const visual = industryVisuals[slug] || industryVisuals.manufacturing;
+  return `<img class="industry-image" src="${assetUrl(visual.image)}" alt="${decorative ? '' : escapeHTML(visual.alt)}"${decorative ? ' aria-hidden="true"' : ''} loading="lazy" width="${visual.width}" height="${visual.height}">`;
+}
 const clients = [
   {
     "name": "Puzzolana Machinery Fabricators",
@@ -322,12 +343,12 @@ function homePage() {
     <div class="hero-content"><h1>${escapeHTML(heroLines[0])}<br><span>${escapeHTML(heroLines[1])}</span></h1>
       <p class="hero-copy">${escapeHTML(hero.paragraphs[0])}</p>
       <div class="button-row"><a class="button button-primary" href="#/products">${escapeHTML(hero.cta)} <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#/contact">${escapeHTML(hero.secondary)}</a></div>
-    </div><figure class="hero-media"><img src="${assetUrl('hero-engineering.webp')}" alt="Aerial view of a blue-and-white IEC delivery truck on a forest road" width="1024" height="1024" fetchpriority="high"></figure>
+    </div><figure class="hero-media"><img src="${assetUrl('hero-engineering.webp')}" alt="Aerial view of a blue-and-white IEC delivery truck on a forest road" width="1024" height="1536" fetchpriority="high"></figure>
   </div></section>
   <div class="capability-bar"><div class="shell"><span>${escapeHTML(quick.label)}</span>${quick.cards.map((card,index)=>`<a href="#/products/${['power-control-center','motor-control-center','automation-panels'][index]}">${escapeHTML(card.title)} <span aria-hidden="true">↗</span></a>`).join('')}</div></div>
-  <section class="section"><div class="shell"><div class="intro-grid"><div class="intro-copy">${heading(about)}${paragraphs(about.paragraphs)}</div><div class="intro-visual"><img src="${assetUrl('power-control-center.webp')}" alt="Power Control Centre (PCC) Panels" loading="lazy" width="900" height="680"></div></div><div class="section-cta">${textLink(about.cta, '#/about')}</div></div></section>
+  <section class="section"><div class="shell"><div class="intro-grid"><div class="intro-copy">${heading(about)}${paragraphs(about.paragraphs)}</div><div class="intro-visual"><img class="panel-product-art" src="${assetUrl('power-control-center.webp')}" alt="Power Control Centre (PCC) Panels" loading="lazy" width="1451" height="1084"></div></div><div class="section-cta">${textLink(about.cta, '#/about')}</div></div></section>
   <section class="section"><div class="shell">${sectionHead(range)}<div class="product-rail">${range.cards.map((card,index)=>productCard(products[index],card,range.cardCTA)).join('')}</div><div class="section-cta">${textLink(range.cta, '#/products')}</div></div></section>
-  <section class="section"><div class="shell">${sectionHead(sectors)}<div class="industry-grid">${sectors.cards.map((card,index)=>`<a class="industry-card" href="#/industries/${['manufacturing','solar-renewable','pharma-chemical-food','water-wastewater','material-handling','utilities-energy'][index]}"><h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}</a>`).join('')}</div></div></section>
+  <section class="section"><div class="shell">${sectionHead(sectors)}<div class="industry-grid">${sectors.cards.map((card,index)=>{ const slug=['manufacturing','solar-renewable','pharma-chemical-food','water-wastewater','material-handling','utilities-energy'][index]; return `<a class="industry-card" href="#/industries/${slug}">${industryVisual(slug,true)}<h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}</a>`; }).join('')}</div></div></section>
   <section class="section"><div class="shell"><div class="process-wrap"><div>${heading(process)}${paragraphs(process.paragraphs)}<div class="process-list">${process.cards.map((card,index)=>`<div class="process-step"><strong aria-hidden="true">0${index+1}</strong><div><h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}</div></div>`).join('')}</div></div><div class="process-visual"><img src="${assetUrl('power-grid.webp')}" alt="Electrical power infrastructure" loading="lazy"></div></div><div class="section-cta">${textLink(process.cta, '#/about/process')}</div></div></section>
   <section class="section"><div class="shell">${sectionHead(customer)}${clientMarquee()}<div class="section-cta">${textLink(customer.cta, '#/clients')}</div></div></section>
   ${finalCTA(cta)}`;
@@ -352,13 +373,13 @@ function aboutPage(section = 'company') {
   let html = introHero(sections[0], 'About');
   if (section === 'company') {
     const overview = sections[1];
-    html += `<section class="section"><div class="shell story-grid"><div class="story-copy">${heading(overview)}${paragraphs(overview.paragraphs)}</div><div class="story-media"><img src="${assetUrl('power-control-center.webp')}" alt="Power Control Centre (PCC) Panels" loading="lazy" width="900" height="680"></div></div></section>`;
-    html += `<section class="section"><div class="shell">${sectionHead(sections[2])}${infoCards(sections[2].cards,'value-grid')}</div></section>`;
+    html += `<section class="section"><div class="shell story-grid"><div class="story-copy">${heading(overview)}${paragraphs(overview.paragraphs)}</div><div class="story-media"><img class="panel-product-art" src="${assetUrl('power-control-center.webp')}" alt="Power Control Centre (PCC) Panels" loading="lazy" width="1451" height="1084"></div></div></section>`;
+    html += `<section class="section"><div class="shell"><div class="editorial-image-head"><div>${sectionHead(sections[2])}</div><div class="process-visual">${industryVisual('manufacturing')}</div></div>${infoCards(sections[2].cards,'value-grid')}</div></section>`;
     html += projectFootprintSection() + finalCTA(sections[4]);
   } else if (section === 'process') {
-    html += `<section class="section"><div class="shell">${sectionHead(sections[1])}${infoCards(sections[1].cards)}</div></section>` + finalCTA(sections[2]);
+    html += `<section class="section"><div class="shell"><div class="editorial-image-head"><div>${sectionHead(sections[1])}</div><div class="process-visual">${industryVisual('manufacturing')}</div></div>${infoCards(sections[1].cards)}</div></section>` + finalCTA(sections[2]);
   } else {
-    html += `<section class="section"><div class="shell">${sectionHead(sections[1])}${infoCards(sections[1].cards,'value-grid')}</div></section>
+    html += `<section class="section"><div class="shell"><div class="editorial-image-head"><div>${sectionHead(sections[1])}</div><div class="process-visual">${industryVisual('manufacturing')}</div></div>${infoCards(sections[1].cards,'value-grid')}</div></section>
     <section class="section"><div class="shell">${sectionHead(sections[2])}<ul class="document-categories">${sections[2]['Document Categories'].map(item=>`<li>${escapeHTML(item)}</li>`).join('')}</ul></div></section>
     <section class="section"><div class="shell content-prose">${heading(sections[3])}${paragraphs(sections[3].paragraphs)}</div></section>` + finalCTA(sections[4]);
   }
@@ -404,12 +425,12 @@ function industriesPage(slug) {
   if (!slug) {
     const sections = finalContent.industries;
     const industrySlugs = ['manufacturing','solar-renewable','pharma-chemical-food','water-wastewater','material-handling','utilities-energy'];
-    return introHero(sections[0], 'Industries') + `<section class="section"><div class="shell">${sectionHead(sections[1])}<div class="industry-grid">${sections[1].cards.map((card,index)=>`<a class="industry-card" href="#/industries/${industrySlugs[index]}"><h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}<span class="text-link">${escapeHTML(sections[1].cardCTA)}</span></a>`).join('')}</div></div></section>` + finalCTA(sections[2]);
+    return introHero(sections[0], 'Industries') + `<section class="section"><div class="shell">${sectionHead(sections[1])}<div class="industry-grid">${sections[1].cards.map((card,index)=>`<a class="industry-card" href="#/industries/${industrySlugs[index]}">${industryVisual(industrySlugs[index],true)}<h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}<span class="text-link">${escapeHTML(sections[1].cardCTA)}</span></a>`).join('')}</div></div></section>` + finalCTA(sections[2]);
   }
   const industry = industries.find(item=>item.slug===slug), sections = finalContent[slug];
   if (!industry || !sections) return notFound();
   return introHero(sections[0], 'Industries') +
-    `<section class="section"><div class="shell story-grid"><div class="story-copy">${heading(sections[1])}${paragraphs(sections[1].paragraphs)}</div><div class="process-visual"><img src="${assetUrl('power-grid.webp')}" alt="${escapeHTML(industry.name)}" loading="lazy"></div></div></section>
+    `<section class="section"><div class="shell story-grid"><div class="story-copy">${heading(sections[1])}${paragraphs(sections[1].paragraphs)}</div><div class="process-visual industry-visual">${industryVisual(slug)}</div></div></section>
     <section class="section"><div class="shell">${sectionHead(sections[2])}${infoCards(sections[2].cards,'value-grid')}</div></section>
     <section class="section"><div class="shell">${sectionHead(sections[3])}<div class="product-directory">${sections[3].cards.map(card=>{ const product = relevantProduct(card.title); return `<a class="directory-card" href="#/products/${product.slug}"><div class="directory-visual">${productVisual(product)}</div><div><h3>${escapeHTML(card.title)}</h3>${paragraphs(card.paragraphs)}</div></a>`; }).join('')}</div>${textLink(sections[3].cardCTA || sections[3].cta, '#/products', 'range-link')}</div></section>` + finalCTA(sections[4]);
 }

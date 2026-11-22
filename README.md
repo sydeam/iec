@@ -27,15 +27,52 @@ Client and brand lists combine both the Google Doc and `IEC_Clients_and_Brands_W
 
 There are 25 distinct clients and ten component brands. The 19 client logos and ten brand logos come from the final PDF, saved as lossless WebP assets with original proportions and colors. Metrochem, DRDO and the four additional client names without supplied logos appear as text. Brands have their own gallery, separate from clients. Edit the `clients` and `brands` arrays in `app.js` to maintain these lists.
 
-Existing product photography is retained. Distribution Boards uses the supplied `assets/distribution-boards.jpeg` image on its product card, detail page and relevant industry pages.
+The eight panel illustrations are transparent product cut-outs edited from the existing site artwork; the dark rounded frames and white backplates have been removed from the image assets themselves. They remain illustrative images, not confirmed photographs of IEC's delivered products. Replace them with approved product photography when supplied. Distribution Boards uses the supplied `assets/distribution-boards.jpeg` image on its product card, detail page and relevant industry pages.
+
+Product cut-out edit prompt used for the eight panel assets:
+
+> Remove the dark navy/black rounded outline and rounded white card/backplate behind the product, including the frame's cast shadow. Isolate the complete electrical panel assembly and its subtle natural grounding shadow on a genuinely transparent background. Preserve the panel as closely as possible: same cabinet design, components, switches, labels, proportions, viewing angle, lighting and full uncropped silhouette. Keep the original canvas aspect ratio and approximately the original on-canvas scale and position; do not zoom or crop. No border, rounded rectangle, white card, added text or objects, redesign or watermark.
 
 ### Homepage hero image
 
-`assets/hero-engineering.webp` is an original AI-generated IEC truck photograph, replacing the previous hero asset. It was created using the built-in image-generation tool and optimized to a 1024 × 1024 WebP. The homepage preloads it and retains responsive crops and rounded corners. This is an illustrative brand image, not a photograph of an actual IEC delivery.
+`assets/hero-engineering.webp` is an AI-generated IEC truck photograph, updated to a taller, more distant aerial view and optimized to a 1024 × 1536 WebP. The homepage preloads it and retains rounded responsive crops. This is an illustrative brand image, not a photograph of an actual IEC delivery.
 
-Generation prompt:
+Original source prompt:
 
 > Create an original premium commercial photograph for the homepage of Industrial Electricals & Controls (IEC). Square composition, photorealistic true overhead drone view of a blue-and-white articulated container truck driving along a gently winding dark asphalt road through dense, lush green forest. The cab is azure blue. The long white container has a restrained azure-blue stripe and the exact large bold blue letters "IEC" painted clearly on its roof, readable from above. No red paint. Place the entire truck near the centre, slightly below centre, occupying about 45 percent of the image width; keep it fully inside the central area so landscape and square crops both work. The road curves diagonally through the middle, surrounded by rich natural foliage, realistic textures and soft daylight. Sophisticated editorial photography, convincing scale and perspective. No other words, logos, watermarks, borders or website interface. Do not reproduce a Danfoss image; create a distinct original scene.
+
+
+Hero framing edit prompt:
+
+> Use case: photorealistic-natural. Asset type: tall portrait hero photograph for a premium industrial electrical company website. Edit the supplied IEC truck photograph by widening the aerial view and extending the frame vertically so the truck appears smaller in a longer, more distant bird’s-eye shot, surrounded by substantially more forest and road above and below. Keep the same single blue cab and white container, centered horizontally on the winding road, with the exact blue “IEC” wordmark clearly legible on top. Preserve the natural dense green forest, dark road, daylight realism and premium photographic look. No additional vehicles, buildings, words, logos, watermarks or interface. Do not alter the website text; only create this image.
+
+### Industry imagery
+
+The six following WebP photographs were generated with the built-in image-generation tool. They are representative illustrations, not photographs of IEC's factory or customer projects.
+
+#### `assets/industries/manufacturing.webp`
+
+> Use case: photorealistic-natural. Asset type: homepage and industry-page editorial image. Primary request: a realistic electrical-panel manufacturing workshop in India, with a large open industrial control cabinet being carefully wired on a clean workbench, cable ducts, copper busbars and tools visible. No readable text or logos. Composition: wide landscape-feeling square photo with cabinet filling the right two-thirds and a softly lit workshop on the left, crop-safe. Style: premium natural commercial photography, honest and precise, subtle daylight, balanced neutral steel and IEC azure-blue accents. Avoid stock-photo posing, clutter, text, logos, watermarks and UI.
+
+#### `assets/industries/solar-renewable.webp`
+
+> Use case: photorealistic-natural. Asset type: homepage and renewable-energy industry editorial image. Primary request: rows of blue photovoltaic panels at a utility-scale solar installation in India, with a compact electrical inverter and control enclosure in the foreground and low green hills under a clear morning sky. Composition: calm wide editorial view, crop-safe central subject, natural perspective. Style: premium realistic commercial photography, crisp but natural, blue and green palette. Avoid text, logos, watermarks, overly dramatic sky, people posing and UI.
+
+#### `assets/industries/pharma-chemical-food.webp`
+
+> Use case: photorealistic-natural. Asset type: homepage and pharmaceutical industry editorial image. Primary request: a bright, immaculate pharmaceutical manufacturing room with stainless-steel process vessels, clean pipework, valves and electrical control cabinets behind glass. Composition: elegant depth into the facility, crop-safe main equipment in the center, wide editorial feeling. Style: realistic premium commercial photography, soft clean white light, restrained steel, white and pale blue palette. Avoid people posing, text, logos, watermarks, medical symbols and UI.
+
+#### `assets/industries/water-wastewater.webp`
+
+> Use case: photorealistic-natural. Asset type: homepage and water-treatment industry editorial image. Primary request: a modern Indian water-treatment plant with circular clarifier basins, orderly pipework and pump equipment, with a small electrical control room visible in the foreground. Composition: expansive but uncluttered view, strong visual depth, crop-safe centered equipment. Style: realistic premium industrial photography in gentle daylight with natural water and blue tones. Avoid readable text, logos, watermarks, pollution, dramatic haze and UI.
+
+#### `assets/industries/material-handling.webp`
+
+> Use case: photorealistic-natural. Asset type: homepage and material-handling industry editorial image. Primary request: a modern distribution warehouse with a clean conveyor system, motor-driven rollers, organized pallet handling and a few industrial control enclosures in view. Composition: a strong conveyor line leads into depth, crop-safe centered scene, wide editorial feeling. Style: natural premium commercial photography, neutral steel with subtle blue accents and daylight. Avoid brand marks, readable text, logos, watermarks, clutter, posed people and UI.
+
+#### `assets/industries/utilities-energy.webp`
+
+> Use case: photorealistic-natural. Asset type: homepage and utilities industry editorial image. Primary request: a well-maintained electrical substation at the edge of an Indian city, with transformers, busbars, orderly switchgear and a clean service path under bright natural daylight. Composition: balanced wide view with key electrical equipment in the center, crop-safe. Style: realistic premium industrial commercial photography, confident blue sky and neutral steel. Avoid dramatic sparks, storm conditions, readable text, logos, watermarks and UI.
 
 Edit the `company` object near the top of `app.js` to update contact details:
 
