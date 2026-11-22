@@ -38,7 +38,7 @@ const productImageSizes = {
   "motor-control-center": [1454, 1082], "power-control-center": [1451, 1084],
   "programmable-logic-control": [1450, 1085], "automatic-power-factor-correction": [1452, 1083],
   "automation-panels": [1451, 1084], "draw-out-panels": [1463, 1075],
-  "breaker-panels": [1412, 1114], "specialised-panels": [1415, 1112]
+  "breaker-panels": [1412, 1114], "specialised-panels": [700, 700]
 };
 const products = productSlugs.map((slug, index) => ({
   slug,
