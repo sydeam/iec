@@ -276,6 +276,7 @@ body.menu-open .whatsapp-fab { visibility: hidden; }
 .contact-section-intro h2::after { display: block; width: 58px; height: 3px; margin-top: 18px; border-radius: 99px; background: linear-gradient(90deg, var(--azure-dark) 0 52%, var(--red) 52%); content: ''; }
 .contact-section-intro p { max-width: 720px; margin: 0; font-size: 16px; }
 .contact-grid { grid-template-columns: 1fr; align-items: start; gap: 24px; }
+.contact-info-column { min-width: 0; display: grid; align-content: start; gap: 16px; }
 .contact-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-content: start; gap: 12px; margin: 0; }
 .contact-card { min-width: 0; min-height: 84px; display: grid; grid-template-columns: 38px minmax(0,1fr); gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: border-color .2s, box-shadow .2s, transform .2s; }
 .contact-card:hover { transform: translateY(-2px); border-color: #9ccbd9; box-shadow: 0 8px 20px rgba(22, 38, 56, .06); }
@@ -285,6 +286,16 @@ body.menu-open .whatsapp-fab { visibility: hidden; }
 .contact-card small { display: block; color: var(--muted); font-size: 12px; }
 .contact-card strong { font-size: 14px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
 .contact-card .caption { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+.office-hours-panel { padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.office-hours-heading { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; padding-bottom: 13px; border-bottom: 1px solid var(--line); text-align: center; }
+.office-hours-heading h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.office-hours-icon { width: 34px; height: 34px; display: grid; place-items: center; color: var(--azure-dark); border-radius: 50%; background: var(--azure-soft); }
+.office-hours-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.office-hours-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 26px; margin: 0; }
+.office-hours-list > div { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid #eef1f3; }
+.office-hours-list dt { color: var(--muted); font-size: 13px; }
+.office-hours-list dd { margin: 0; color: var(--ink); font-size: 13px; font-weight: 650; white-space: nowrap; }
+.office-hours-list .office-hours-closed dd { color: var(--ink); font-weight: 650; }
 .contact-form { min-width: 0; padding: 26px; border: 1px solid rgba(22,38,56,.05); border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(22,38,56,.055); }
 .contact-form h2 { font-size: 28px; margin-top: 0; }
 .contact-form > p { font-size: 14px; }
@@ -295,7 +306,6 @@ body.menu-open .whatsapp-fab { visibility: hidden; }
 .field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 48px; padding: 13px; border: 1px solid #bac5ce; border-radius: 4px; color: var(--ink); background: #fff; font-size: 16px; }
 .field textarea { min-height: 140px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--azure-dark); outline-offset: 2px; }
-.contact-form .form-note { margin: 16px 0 0; font-size: 11px; }
 .site-footer { padding: 16px 0 10px; background: #fff; }
 .site-footer > .shell { padding: 24px 20px; border-radius: 24px; background: #f1f3f5; }
 .footer-grid { display: grid; gap: 30px; }
@@ -339,11 +349,13 @@ body.menu-open .whatsapp-fab { visibility: hidden; }
   .contact-grid { gap: 20px; }
   .contact-list { grid-template-columns: 1fr; }
   .contact-card-address { grid-column: auto; }
+  .office-hours-list { grid-template-columns: 1fr; }
 }
 @media (min-width: 560px) {
   .product-rail, .industry-grid, .cards-grid, .value-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .client-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .contact-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .office-hours-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .field-grid.two { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (min-width: 768px) {

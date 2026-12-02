@@ -483,6 +483,15 @@ function contactPage() {
   const emailCard = company.email
     ? contact('email', 'Email', company.email, `mailto:${company.email}`)
     : contact('email', 'Email', 'New company email coming soon', '', false, 'Please call or WhatsApp the team for now.');
+  const officeHours = [
+    ['Monday', '9 AM–5:30 PM'],
+    ['Tuesday', '9 AM–5:30 PM'],
+    ['Wednesday', '9 AM–5:30 PM'],
+    ['Thursday', '9 AM–5:30 PM'],
+    ['Friday', '9 AM–5:30 PM'],
+    ['Saturday', '9 AM–5:30 PM'],
+    ['Sunday', 'Closed']
+  ];
   return `<section class="page-hero contact-page-hero"><div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a></nav>
       <h1>Your next project starts here.</h1>
@@ -496,20 +505,25 @@ function contactPage() {
     </div></section>
     <section class="section contact-section"><div class="shell">
       <div class="contact-section-intro"><h2>Speak with the team.</h2><p>Share available ratings, SLDs, load lists, control philosophy or site constraints to help us understand your requirement.</p></div>
-      <div class="contact-grid"><div class="contact-list">
-        ${contact('phone', 'Primary phone', company.phoneLabel, `tel:${company.phone}`)}
-        ${contact('phone', 'Additional phone', company.additionalPhoneLabel, `tel:${company.additionalPhone}`)}
-        ${contact('phone', 'Landline', company.landlineLabel, `tel:${company.landline}`)}
-        ${contact('message', 'WhatsApp', 'Start a conversation', company.whatsapp, true)}
-        ${emailCard}
-        ${contact('address', 'Address', company.address, company.location, true)}
+      <div class="contact-grid"><div class="contact-info-column"><div class="contact-list">
+          ${contact('phone', 'Primary phone', company.phoneLabel, `tel:${company.phone}`)}
+          ${contact('phone', 'Additional phone', company.additionalPhoneLabel, `tel:${company.additionalPhone}`)}
+          ${contact('phone', 'Landline', company.landlineLabel, `tel:${company.landline}`)}
+          ${contact('message', 'WhatsApp', 'Start a conversation', company.whatsapp, true)}
+          ${emailCard}
+          ${contact('address', 'Address', company.address, company.location, true)}
+        </div>
+        <section class="office-hours-panel" aria-labelledby="office-hours-title">
+          <div class="office-hours-heading"><span class="office-hours-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3 id="office-hours-title">Office hours</h3></div>
+          <dl class="office-hours-list">${officeHours.map(([day, hours]) => `<div${hours === 'Closed' ? ' class="office-hours-closed"' : ''}><dt>${day}</dt><dd>${hours}</dd></div>`).join('')}</dl>
+        </section>
       </div>
     <form class="contact-form" id="contact-form"><h2>Share your project brief.</h2><p>${company.email ? 'Prepare a message in your email app.' : 'Prepare a message in WhatsApp. Review it before you send.'}</p>
       <div class="field-grid two"><div class="field"><label for="name">Name *</label><input id="name" name="name" required autocomplete="name" maxlength="120"></div><div class="field"><label for="company">Company *</label><input id="company" name="company" required autocomplete="organization" maxlength="180"></div></div>
       <div class="field-grid two"><div class="field"><label for="email">Work email *</label><input id="email" type="email" name="email" required autocomplete="email" maxlength="254"></div><div class="field"><label for="phone">Phone</label><input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="40"></div></div>
       <div class="field"><label for="interest">Requirement</label><select id="interest" name="interest"><option>Electrical panel requirement</option>${[...products, distributionBoard].map(p=>`<option>${escapeHTML(p.label)}</option>`).join('')}<option>General enquiry</option></select></div>
       <div class="field"><label for="message">Project details *</label><textarea id="message" name="message" required maxlength="4000" placeholder="Application, ratings, quantity, location and timeline."></textarea></div>
-      <div class="button-row"><button class="button button-primary" type="submit">${company.email ? 'Prepare email' : 'Continue to WhatsApp'} <span aria-hidden="true">↗</span></button></div><p class="form-note">This website does not store your form data. ${company.email ? 'Your email app handles sending.' : 'WhatsApp opens with your brief; nothing is sent automatically.'}</p>
+      <div class="button-row"><button class="button button-primary" type="submit">${company.email ? 'Prepare email' : 'Continue to WhatsApp'} <span aria-hidden="true">↗</span></button></div>
     </form></div></div></section><section class="section"><div class="shell"><div class="office-map"><div id="office-map-canvas" class="office-map-canvas" role="region" aria-label="Map showing the IEC office in Jeedimetla, Hyderabad" tabindex="0"><div class="map-loading"><span aria-hidden="true"></span> Loading map…</div></div></div></div></section>`;
 }
 
