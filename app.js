@@ -30,6 +30,7 @@ const company = {
   whatsapp: 'https://wa.me/918500236688',
   location: 'https://share.google/a91lMowz6SQ2Umb3z',
   address: "78/B/3, Phase VI, IDA, Jeedimetla, Hyderabad, Telangana – 500055, India.",
+  coordinates: [17.52072, 78.4468], // IDA Jeedimetla map centre; replace with the exact IEC pin when confirmed.
   email: ''
 };
 
@@ -207,11 +208,11 @@ const clients = [
   },
   {
     "name": "Metrochem",
-    "image": null
+    "image": "clients/client-08.webp"
   },
   {
     "name": "DRDO",
-    "image": null
+    "image": "clients/drdo.webp"
   },
   {
     "name": "Sree Rajeshwari Dairy Products (India) Pvt. Ltd.",
@@ -230,6 +231,33 @@ const clients = [
     "image": null
   }
 ].map(client => ({ ...client, image: client.image ? assetUrl(client.image) : null }));
+const clientsPagePriority = [
+  'puzzolana.webp',
+  'lotus.webp',
+  'tirumala-tirupati-devasthanams.webp',
+  'indian-air-force.webp',
+  'hitex.webp',
+  'msn.webp',
+  'dr-reddys.webp',
+  'Metrochem',
+  'honour.webp',
+  'ultratech.webp',
+  'jaypee.webp',
+  'meil.webp',
+  'toshiba.webp',
+  'airports-authority.webp',
+  'reserve-bank.webp',
+  'sail.webp',
+  'DRDO',
+  'bhel.webp',
+  'hpcl.webp'
+];
+function clientsForClientsPage() {
+  const ordered = clientsPagePriority
+    .map(key => clients.find(client => client.name === key || client.image?.endsWith(`/assets/clients/${key}`)))
+    .filter(Boolean);
+  return [...ordered, ...clients.filter(client => !ordered.includes(client))];
+}
 const brands = [
   {
     "name": "Siemens",
@@ -301,11 +329,11 @@ const paragraphs = items => items.map(text => `<p>${escapeHTML(text)}</p>`).join
 const heading = (section, tag = 'h2') => section.title ? `<${tag}>${escapeHTML(section.title).replace(/\n/g, '<br>')}</${tag}>` : '';
 const sectionHead = section => `<div class="section-head"><div>${heading(section)}</div><div>${paragraphs(section.paragraphs)}</div></div>`;
 const textLink = (label, route, extraClass = '') => `<a class="text-link ${extraClass}" href="${route}">${escapeHTML(label)} <span aria-hidden="true">↗</span></a>`;
-const pageHero = (unused, title, copy, parent = '') => `<section class="page-hero"><div class="shell">
+const pageHero = (unused, title, copy, parent = '', className = '') => `<section class="page-hero ${className}"><div class="shell">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a>${parent ? `<span aria-hidden="true">/</span><span>${escapeHTML(parent)}</span>` : ''}</nav>
   <h1>${escapeHTML(title)}</h1>${copy ? `<p>${escapeHTML(copy)}</p>` : ''}
 </div></section>`;
-const introHero = (section, parent) => pageHero('', section.title, section.paragraphs[0], parent);
+const introHero = (section, parent, className = '') => pageHero('', section.title, section.paragraphs[0], parent, className);
 
 function productVisual(product, eager = false) {
   return product.image
@@ -370,7 +398,7 @@ function projectFootprintSection() {
 function aboutPage(section = 'company') {
   const sections = finalContent[section];
   if (!['company','process','quality'].includes(section) || !sections) return notFound();
-  let html = introHero(sections[0], 'About');
+  let html = introHero(sections[0], 'About', section === 'company' ? 'company-page-hero' : '');
   if (section === 'company') {
     const overview = sections[1];
     html += `<section class="section"><div class="shell story-grid"><div class="story-copy">${heading(overview)}${paragraphs(overview.paragraphs)}</div><div class="story-media"><img class="panel-product-art" src="${assetUrl('power-control-center.webp')}" alt="Power Control Centre (PCC) Panels" loading="lazy" width="1451" height="1084"></div></div></section>`;
@@ -437,28 +465,52 @@ function industriesPage(slug) {
 function clientsPage() {
   const sections = finalContent.clients;
   return introHero(sections[0], 'Our Clients') +
-    `<section class="section"><div class="shell">${sectionHead(sections[1])}${logoGrid(clients)}</div></section>
+    `<section class="section"><div class="shell">${sectionHead(sections[1])}${logoGrid(clientsForClientsPage())}</div></section>
     <section class="section"><div class="shell">${sectionHead(sections[2])}${logoGrid(brands)}</div></section>` + finalCTA(sections[3]);
 }
 
 function contactPage() {
-  const contact = (symbol, label, value, href, external = false) => `<a class="contact-card" href="${href}"${external ? ' target="_blank" rel="noreferrer"' : ''}><b aria-hidden="true">${symbol}</b><div><small>${label}</small><strong>${value}</strong></div></a>`;
-  return pageHero('Contact IEC', 'Your next project starts here.', 'Tell us what you need to power, protect or control. Let’s find the right solution.') + `
-    <section class="section"><div class="shell contact-grid"><div><span class="eyebrow">Direct contact</span><h2>Speak with the team.</h2><p>Share available ratings, SLDs, load lists, control philosophy or site constraints to help us understand your requirement.</p><div class="contact-list">
-      ${contact('↗', 'Primary phone', company.phoneLabel, `tel:${company.phone}`)}
-      ${contact('↗', 'Additional phone', company.additionalPhoneLabel, `tel:${company.additionalPhone}`)}
-      ${contact('↗', 'Landline', company.landlineLabel, `tel:${company.landline}`)}
-      ${contact('W', 'WhatsApp', 'Start a conversation', company.whatsapp, true)}
-      ${company.email ? contact('@', 'Email', company.email, `mailto:${company.email}`) : '<div class="contact-card"><b aria-hidden="true">@</b><div><small>Email</small><strong>New company email coming soon</strong><p class="caption">Please call or WhatsApp the team for now.</p></div></div>'}
-      ${contact('↗', 'Address', company.address, company.location, true)}
-    </div></div>
+  const icons = {
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6.06-6.06A19.8 19.8 0 0 1 2.06 4.14 2 2 0 0 1 4.05 1.96h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.03 9.86a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.1-.45c.9.35 1.84.58 2.8.7a2 2 0 0 1 1.7 1.98z"/></svg>',
+    message: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-3.6-.9L3 20l1.1-5.1a8.3 8.3 0 1 1 16.9-3.4z"/><path d="M8.5 9.5c.5 2 2 3.5 4 4l1.2-1.2 2.1 1c-.4 1.2-1.4 1.8-2.6 1.7-3.5-.5-6-3-6.5-6.5-.1-1.2.5-2.2 1.7-2.6l1 2.1z"/></svg>',
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
+    address: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+  };
+  const contact = (kind, label, value, href = '', external = false, caption = '') => {
+    const tag = href ? 'a' : 'div';
+    return `<${tag} class="contact-card contact-card-${kind}"${href ? ` href="${href}"${external ? ' target="_blank" rel="noreferrer"' : ''}` : ''}><span class="contact-icon" aria-hidden="true">${icons[kind]}</span><span class="contact-card-copy"><small>${label}</small><strong>${escapeHTML(value)}</strong>${caption ? `<span class="caption">${escapeHTML(caption)}</span>` : ''}</span></${tag}>`;
+  };
+  const emailCard = company.email
+    ? contact('email', 'Email', company.email, `mailto:${company.email}`)
+    : contact('email', 'Email', 'New company email coming soon', '', false, 'Please call or WhatsApp the team for now.');
+  return `<section class="page-hero contact-page-hero"><div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a></nav>
+      <h1>Your next project starts here.</h1>
+      <div class="contact-hero-frame">
+        <img src="${assetUrl('contact/contact-hero.webp')}" alt="An Indian electrical engineer discussing a project with a customer in a panel manufacturing facility" width="1536" height="1024" fetchpriority="high" decoding="async">
+        <div class="contact-hero-card">
+          <p>Tell us what you need to power, protect or control. Let's find the right solution.</p>
+          <a class="button button-primary contact-hero-cta" href="${company.whatsapp}" target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div></section>
+    <section class="section contact-section"><div class="shell">
+      <div class="contact-section-intro"><h2>Speak with the team.</h2><p>Share available ratings, SLDs, load lists, control philosophy or site constraints to help us understand your requirement.</p></div>
+      <div class="contact-grid"><div class="contact-list">
+        ${contact('phone', 'Primary phone', company.phoneLabel, `tel:${company.phone}`)}
+        ${contact('phone', 'Additional phone', company.additionalPhoneLabel, `tel:${company.additionalPhone}`)}
+        ${contact('phone', 'Landline', company.landlineLabel, `tel:${company.landline}`)}
+        ${contact('message', 'WhatsApp', 'Start a conversation', company.whatsapp, true)}
+        ${emailCard}
+        ${contact('address', 'Address', company.address, company.location, true)}
+      </div>
     <form class="contact-form" id="contact-form"><h2>Share your project brief.</h2><p>${company.email ? 'Prepare a message in your email app.' : 'Prepare a message in WhatsApp. Review it before you send.'}</p>
-      <div class="field-grid two"><div class="field"><label for="name">Name *</label><input id="name" name="name" required autocomplete="name" maxlength="120"></div><div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" maxlength="180"></div></div>
+      <div class="field-grid two"><div class="field"><label for="name">Name *</label><input id="name" name="name" required autocomplete="name" maxlength="120"></div><div class="field"><label for="company">Company *</label><input id="company" name="company" required autocomplete="organization" maxlength="180"></div></div>
       <div class="field-grid two"><div class="field"><label for="email">Work email *</label><input id="email" type="email" name="email" required autocomplete="email" maxlength="254"></div><div class="field"><label for="phone">Phone</label><input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="40"></div></div>
       <div class="field"><label for="interest">Requirement</label><select id="interest" name="interest"><option>Electrical panel requirement</option>${[...products, distributionBoard].map(p=>`<option>${escapeHTML(p.label)}</option>`).join('')}<option>General enquiry</option></select></div>
       <div class="field"><label for="message">Project details *</label><textarea id="message" name="message" required maxlength="4000" placeholder="Application, ratings, quantity, location and timeline."></textarea></div>
       <div class="button-row"><button class="button button-primary" type="submit">${company.email ? 'Prepare email' : 'Continue to WhatsApp'} <span aria-hidden="true">↗</span></button></div><p class="form-note">This website does not store your form data. ${company.email ? 'Your email app handles sending.' : 'WhatsApp opens with your brief; nothing is sent automatically.'}</p>
-    </form></div></section><section class="section"><div class="shell"><div class="office-map"><iframe title="Industrial Electricals & Controls, Jeedimetla, Hyderabad" src="https://www.google.com/maps?q=${encodeURIComponent(company.address)}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>`;
+    </form></div></div></section><section class="section"><div class="shell"><div class="office-map"><div id="office-map-canvas" class="office-map-canvas" role="region" aria-label="Map showing the IEC office in Jeedimetla, Hyderabad" tabindex="0"><div class="map-loading"><span aria-hidden="true"></span> Loading map…</div></div></div></div></section>`;
 }
 
 
@@ -473,6 +525,7 @@ function footer() {
   return `<div class="shell"><div class="footer-grid"><div class="footer-brand"><img src="${assetUrl('iec-logo.webp')}" alt="IEC" width="106" height="70"><h3>${escapeHTML(copy['Company Name'])}</h3><p>${escapeHTML(copy.Tagline)}</p><p>${escapeHTML(copy['Company Description'])}</p></div>
   <div class="footer-nav"><div><h3>Quick Links</h3>${copy['Quick Links'].map((label,index)=>`<a href="${quickRoutes[index]}">${escapeHTML(label)}</a>`).join('')}</div>
   <div><h3>Our Products</h3>${copy['Our Products'].map((label,index)=>`<a href="#/products/${productRoutes[index].slug}">${escapeHTML(label)}</a>`).join('')}</div>
+  <div><h3>Industries</h3>${industryLinks.map(([label,route])=>`<a href="${route}">${escapeHTML(label)}</a>`).join('')}</div>
   <div><h3>Contact Information</h3><a href="${company.location}" target="_blank" rel="noreferrer">${escapeHTML(copy.Address)}</a><a href="tel:${company.phone}">Phone / WhatsApp: ${escapeHTML(copy['Phone / WhatsApp'])}</a><a href="tel:${company.additionalPhone}">Additional Phone: ${escapeHTML(copy['Additional Phone'])}</a><a href="tel:${company.landline}">Landline: ${escapeHTML(copy.Landline)}</a></div></div></div>
   <div class="footer-bottom"><span>${escapeHTML(copy.Copyright)}</span></div></div>`;
 }
@@ -482,13 +535,10 @@ function menuMarkup() {
   return `${group('About Us', aboutLinks)}${group('Industries', industryLinks)}${group('Our Products', productLinks)}<a href="#/clients">Our Clients <span aria-hidden="true">↗</span></a><a href="#/contact">Contact Us <span aria-hidden="true">↗</span></a><div class="mobile-contact"><strong>${escapeHTML(cta.title)}</strong><div class="button-row"><a class="button button-primary" href="#/contact">${escapeHTML(cta.cta)}</a><a class="button button-secondary" href="tel:${company.phone}">${escapeHTML(cta.secondary)}</a></div></div>`;
 }
 function megaMarkup(key) {
-  const config = {
-    about: ['About Us', finalContent.company[0].paragraphs[0], aboutLinks],
-    industries: ['Industries', finalContent.industries[0].paragraphs[0], industryLinks],
-    products: ['Our Products', finalContent.products[0].paragraphs[0], productLinks]
-  }[key];
-  if (!config) return '';
-  return `<div class="mega-inner"><div class="mega-intro"><h2>${config[0]}</h2><p>${escapeHTML(config[1])}</p></div><div class="mega-links">${config[2].map(l=>`<a class="mega-link" href="${l[1]}"><b>${escapeHTML(l[0])}</b><span aria-hidden="true">↗</span></a>`).join('')}</div></div>`;
+  const groups = { about: aboutLinks, industries: industryLinks, products: productLinks };
+  const links = groups[key];
+  if (!links) return '';
+  return `<div class="mega-inner"><div class="mega-links">${links.map(l=>`<a class="mega-link" href="${l[1]}"><b>${escapeHTML(l[0])}</b><span aria-hidden="true">↗</span></a>`).join('')}</div></div>`;
 }
 function render() {
   const path = currentRouteParts();
@@ -642,8 +692,60 @@ async function initProjectMap() {
   }
 }
 
+async function initOfficeMap() {
+  const mapElement = document.querySelector('#office-map-canvas');
+  if (!mapElement || mapElement.dataset.ready === 'true') return;
+  mapElement.dataset.ready = 'true';
+
+  try {
+    const L = await loadLeaflet();
+    mapElement.innerHTML = '';
+
+    const map = L.map(mapElement, {
+      zoomControl: false,
+      minZoom: 12,
+      maxZoom: 19,
+      scrollWheelZoom: false,
+      touchZoom: true,
+      doubleClickZoom: true,
+      keyboard: true
+    }).setView(company.coordinates, 15.5);
+
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>'
+    }).addTo(map);
+
+    const officeIcon = L.divIcon({
+      className: 'office-map-icon',
+      html: '<span class="office-map-pin" aria-hidden="true"><i></i></span>',
+      iconSize: [42, 50],
+      iconAnchor: [8, 46],
+      popupAnchor: [0, -45]
+    });
+    L.marker(company.coordinates, {
+      icon: officeIcon,
+      title: 'Industrial Electricals & Controls',
+      alt: 'IEC office location'
+    }).addTo(map).bindPopup(
+      `<div class="office-map-popup"><strong>Industrial Electricals &amp; Controls</strong><span>${escapeHTML(company.address)}</span></div>`,
+      { closeButton: false, maxWidth: 280 }
+    );
+
+    window.setTimeout(() => map.invalidateSize({ pan: false }), 120);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(mapElement);
+    }
+  } catch (error) {
+    mapElement.dataset.ready = 'false';
+    mapElement.innerHTML = `<div class="map-fallback"><strong>Map unavailable.</strong><span>${escapeHTML(company.address)}</span><a href="${company.location}" target="_blank" rel="noreferrer">Open in Maps</a></div>`;
+  }
+}
+
 function bindPageEvents() {
   initProjectMap();
+  initOfficeMap();
   const form = document.querySelector('#contact-form');
   if (!form) return;
   form.addEventListener('submit', event => {
