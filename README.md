@@ -84,7 +84,7 @@ Edit the `company` object near the top of `app.js` to update contact details:
 
 ## Pending supplied materials
 
-- Project locations: the existing project map and its clearly labeled sample entries remain. Replace `sampleProjects` in `app.js` when actual deliveries are received.
+- Project locations: the About page map now includes the India and international locations supplied in the project locations PDF. Each marker links to its supplied map location.
 - Award images: the approved recognition copy is present; no award photographs or details have been invented.
 - Certifications: approved quality and document-category copy is present; certification files and images have not been invented.
 

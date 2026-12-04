@@ -301,19 +301,33 @@ const brands = [
   }
 ].map(brand => ({ ...brand, image: assetUrl(brand.image) }));
 
-// Demonstration locations. Replace these entries with client-approved project data.
-const sampleProjects = [
-  { city: 'Hyderabad', country: 'India', coordinates: [17.3850, 78.4867], solution: 'Automation & control panels', industry: 'Pharmaceutical', region: 'india' },
-  { city: 'Dewas', country: 'India', coordinates: [22.9676, 76.0534], solution: 'MCC & PCC systems', industry: 'Manufacturing', region: 'india' },
-  { city: 'Pune', country: 'India', coordinates: [18.5204, 73.8567], solution: 'Power distribution panels', industry: 'Automotive', region: 'india' },
-  { city: 'Mumbai', country: 'India', coordinates: [19.0760, 72.8777], solution: 'Breaker panels', industry: 'Infrastructure', region: 'india' },
-  { city: 'Chennai', country: 'India', coordinates: [13.0827, 80.2707], solution: 'PLC & automation panels', industry: 'Process industry', region: 'india' },
-  { city: 'Ahmedabad', country: 'India', coordinates: [23.0225, 72.5714], solution: 'APFC panels', industry: 'Utilities', region: 'india' },
-  { city: 'New Delhi', country: 'India', coordinates: [28.6139, 77.2090], solution: 'Specialised panels', industry: 'Commercial', region: 'india' },
-  { city: 'Dubai', country: 'United Arab Emirates', coordinates: [25.2048, 55.2708], solution: 'Power control systems', industry: 'Infrastructure', region: 'international' },
-  { city: 'Doha', country: 'Qatar', coordinates: [25.2854, 51.5310], solution: 'Motor control systems', industry: 'Utilities', region: 'international' },
-  { city: 'Nairobi', country: 'Kenya', coordinates: [-1.2921, 36.8219], solution: 'Water-system controls', industry: 'Water treatment', region: 'international' },
-  { city: 'Rotterdam', country: 'Netherlands', coordinates: [51.9244, 4.4777], solution: 'Automation panels', industry: 'Material handling', region: 'international' }
+const projectLocations = [
+  { name: 'Puzzolana', location: 'Jeedimetla, Hyderabad, Telangana, India', coordinates: [17.5204106, 78.4514486], region: 'india', mapUrl: 'https://share.google/1dOr9x51o8c5hKmgf' },
+  { name: 'Lotus Chocolate', location: 'Bollaram, Sangareddy, Telangana, India', coordinates: [17.5542504, 78.3530366], region: 'india', mapUrl: 'https://share.google/DZBLCzAfZalg5JsAy' },
+  { name: 'MSN Laboratories, Unit IV', location: 'Mekaguda, Telangana, India', coordinates: [17.1005709, 78.2813500], region: 'india', mapUrl: 'https://share.google/KXKPtgWMkaVoXKE8U' },
+  { name: 'MSN Laboratories, Formulation Unit II', location: 'Nandigama, Telangana, India', coordinates: [17.1202827, 78.2565965], region: 'india', mapUrl: 'https://share.google/dy3PW77GYrb5RpW91' },
+  { name: 'MSN Laboratories, Unit VI', location: 'Burgula, Telangana, India', coordinates: [16.9778961, 78.2181897], region: 'india', mapUrl: 'https://share.google/nkusmTIApnOOb9Xnu' },
+  { name: 'MSN Laboratories', location: 'Kondapur, Hyderabad, Telangana, India', coordinates: [17.4587912, 78.3730556], region: 'india', mapUrl: 'https://share.google/mJTpbaZNST4L8lo3w' },
+  { name: 'UltraTech Cement, Balaji Cement Works', location: 'Budawada, Andhra Pradesh, India', coordinates: [16.8760976, 80.0302217], region: 'india', mapUrl: 'https://share.google/LX0UTMAXOPCeGDZ8c' },
+  { name: 'UltraTech Cement, Reddipalayam Cement Works', location: 'Ariyalur, Tamil Nadu, India', coordinates: [11.1095494, 79.1640325], region: 'india', mapUrl: 'https://share.google/pBZOGHd987vYF7GYp' },
+  { name: 'TTD', location: 'Tirumala, Andhra Pradesh, India', coordinates: [13.6868214, 79.3524064], region: 'india', mapUrl: 'https://share.google/XA2bxgAZKVenUQyTc' },
+  { name: 'Reserve Bank of India', location: 'Saifabad, Hyderabad, Telangana, India', coordinates: [17.4053695, 78.4668370], region: 'india', mapUrl: 'https://share.google/QkCOr0ZW3OxKMUEUf' },
+  { name: 'Rajiv Gandhi International Airport', location: 'Shamshabad, Telangana, India', coordinates: [17.2403, 78.4294], region: 'india', mapUrl: 'https://share.google/c6Q6kNMmkhwckUGIU' },
+  { name: 'Begumpet Airport', location: 'Hyderabad, Telangana, India', coordinates: [17.4540314, 78.4696730], region: 'india', mapUrl: 'https://share.google/5Wi4okTduZ80q2o8x' },
+  { name: 'Chhatrapati Rajaram Maharaj Airport', location: 'Kolhapur, Maharashtra, India', coordinates: [16.6656574, 74.2894668], region: 'india', mapUrl: 'https://share.google/9CMsnzSITxgcF7WtQ' },
+  { name: 'SAIL Hyderabad Yard', location: 'Nagulapalli, Telangana, India', coordinates: [17.464833, 78.221556], region: 'india', mapUrl: 'https://share.google/rn9L78SEDsMwVVZTz' },
+  { name: 'SAIL Vizag', location: 'Visakhapatnam, Andhra Pradesh, India', coordinates: [17.6935526, 83.2921297], region: 'india', mapUrl: 'https://share.google/YN99oUhFYGgdLx8wt' },
+  { name: 'DRDO', location: 'Kanchanbagh, Hyderabad, Telangana, India', coordinates: [17.3280563, 78.5001695], region: 'india', mapUrl: 'https://share.google/T48bqQfL9OmysOT4w' },
+  { name: 'BHEL', location: 'Ramachandrapuram, Hyderabad, Telangana, India', coordinates: [17.5086345, 78.3018685], region: 'india', mapUrl: 'https://share.google/yHlJcGRvIazpqIaFV' },
+  { name: 'HITEX', location: 'Hyderabad, Telangana, India', coordinates: [17.4710458, 78.3743425], region: 'india', mapUrl: 'https://share.google/xp4ptFHKqzg4gXh6B' },
+  { name: 'MEIL', location: 'Balanagar, Hyderabad, Telangana, India', coordinates: [17.4768224, 78.4219645], region: 'india', mapUrl: 'https://share.google/dnX9Ie0bbPA8HIr7E' },
+  { name: 'Chorus Labs', location: 'Kukatpally, Hyderabad, Telangana, India', coordinates: [17.4930841, 78.4054408], region: 'india', mapUrl: 'https://share.google/u5gq1AIoFCTKgaCxW' },
+  { name: 'YMC India', location: 'Jeedimetla, Hyderabad, Telangana, India', coordinates: [17.5204106, 78.4514486], region: 'india', mapUrl: 'https://share.google/FNemnqXKLNg1LqWwK' },
+  { name: 'Bangladesh', location: 'Meghnaghat, Bangladesh', coordinates: [23.6085678, 90.6013600], region: 'international', mapUrl: 'https://share.google/wW1xjJAIJ3Kpp3zFB' },
+  { name: 'Sudan', location: 'Sudan', coordinates: [14.5844444, 29.4917691], region: 'international', mapUrl: 'https://share.google/riBwUrzjCqPlGAKk4' },
+  { name: 'Zambia', location: 'Zambia', coordinates: [-14.5189121, 27.5589884], region: 'international', mapUrl: 'https://share.google/az2tvMFYX4xYVReF0' },
+  { name: 'Muscat', location: 'Muscat, Oman', coordinates: [23.5880307, 58.3828717], region: 'international', mapUrl: 'https://maps.app.goo.gl/KQBMTGxZczYnEJkp6' },
+  { name: 'Fujairah', location: 'Fujairah, United Arab Emirates', coordinates: [25.1220701, 56.3345481], region: 'international', mapUrl: 'https://maps.app.goo.gl/U49scrUWAb9HJ9UW7' }
 ];
 
 const aboutLinks = [
@@ -388,11 +402,10 @@ function projectFootprintSection() {
   return `<section class="section footprint-section" aria-labelledby="footprint-title"><div class="shell">
     <div class="footprint-heading"><div><h2 id="footprint-title">${escapeHTML(reach.title)}</h2></div>${paragraphs(reach.paragraphs)}</div>
     <div class="footprint-panel"><div class="footprint-intro">
-      <span class="demo-badge"><i aria-hidden="true"></i> Sample project data</span>
       <h3>${escapeHTML(reach['Map Heading'])}</h3><p>${escapeHTML(reach['Map Supporting Text'])}</p>
       <div class="map-filters" aria-label="Filter project locations">${labels.map((label,index)=>`<button type="button" class="map-filter ${index===0?'active':''}" data-map-filter="${['all','india','international'][index]}" aria-pressed="${index===0}">${escapeHTML(label)}</button>`).join('')}</div>
-      <div class="map-legend"><span><i class="legend-dot india" aria-hidden="true"></i> India sample</span><span><i class="legend-dot international" aria-hidden="true"></i> International sample</span></div>
-    </div><div class="project-map-wrap"><div id="project-map" class="project-map" role="region" aria-label="Interactive map of sample IEC project locations" tabindex="0"><div class="map-loading"><span aria-hidden="true"></span> Loading project map…</div></div><p class="map-instruction">Use <strong>+</strong>/<strong>−</strong>, scroll or a two-finger trackpad gesture while hovering the map. Pinch with two fingers on mobile.</p></div></div>
+      <div class="map-legend"><span><i class="legend-dot india" aria-hidden="true"></i> India</span><span><i class="legend-dot international" aria-hidden="true"></i> International</span></div>
+    </div><div class="project-map-wrap"><div id="project-map" class="project-map" role="region" aria-label="Interactive map of IEC project locations" tabindex="0"><div class="map-loading"><span aria-hidden="true"></span> Loading project map…</div></div><p class="map-instruction">Use <strong>+</strong>/<strong>−</strong>, scroll or a two-finger trackpad gesture while hovering the map. Pinch with two fingers on mobile.</p></div></div>
   </div></section>`;
 }
 function aboutPage(section = 'company') {
@@ -659,10 +672,19 @@ async function initProjectMap() {
 
     const drawProjects = filter => {
       markerLayer.clearLayers();
-      const visibleProjects = filter === 'all' ? sampleProjects : sampleProjects.filter(project => project.region === filter);
+      const visibleProjects = filter === 'all' ? projectLocations : projectLocations.filter(project => project.region === filter);
       const bounds = L.latLngBounds();
+      const locationGroups = new Map();
 
       visibleProjects.forEach(project => {
+        const key = `${project.region}:${project.coordinates.map(value => value.toFixed(3)).join(',')}`;
+        if (!locationGroups.has(key)) locationGroups.set(key, []);
+        locationGroups.get(key).push(project);
+      });
+
+      locationGroups.forEach(projectsAtLocation => {
+        const project = projectsAtLocation[0];
+        const popupContent = projectsAtLocation.map(item => `<div class="project-map-popup__entry"><strong>${escapeHTML(item.name)}</strong><p>${escapeHTML(item.location)}</p><a href="${escapeHTML(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Open map location</a></div>`).join('');
         const icon = L.divIcon({
           className: 'project-map-pin',
           html: `<span class="project-map-pin__pulse ${project.region}" aria-hidden="true"></span><span class="project-map-pin__dot ${project.region}" aria-hidden="true"></span>`,
@@ -670,8 +692,8 @@ async function initProjectMap() {
           iconAnchor: [17, 17],
           popupAnchor: [0, -15]
         });
-        L.marker(project.coordinates, { icon, title: `${project.city}, ${project.country}` })
-          .bindPopup(`<div class="project-map-popup"><span>Demonstration location</span><strong>${project.city}, ${project.country}</strong><p>${project.solution}</p><small>${project.industry}</small></div>`, { closeButton: false, maxWidth: 250 })
+        L.marker(project.coordinates, { icon, title: projectsAtLocation.map(item => item.name).join(', ') })
+          .bindPopup(`<div class="project-map-popup"><span>${project.region === 'india' ? 'India' : 'International'}</span>${popupContent}</div>`, { closeButton: false, maxWidth: 280 })
           .addTo(markerLayer);
         bounds.extend(project.coordinates);
       });
@@ -679,7 +701,7 @@ async function initProjectMap() {
       if (bounds.isValid()) {
         map.fitBounds(bounds, {
           padding: window.innerWidth < 700 ? [28, 28] : [48, 48],
-          maxZoom: filter === 'india' ? 5 : 4
+          maxZoom: filter === 'india' ? 5 : filter === 'international' ? 4 : 3
         });
       }
     };
@@ -702,7 +724,7 @@ async function initProjectMap() {
     }
   } catch (error) {
     mapElement.dataset.ready = 'false';
-    mapElement.innerHTML = `<div class="map-fallback"><strong>The interactive map could not load.</strong><span>Please check your internet connection. Project locations remain sample data.</span></div>`;
+    mapElement.innerHTML = `<div class="map-fallback"><strong>The interactive map could not load.</strong><span>Please check your internet connection and reload to view the project locations.</span></div>`;
   }
 }
 
